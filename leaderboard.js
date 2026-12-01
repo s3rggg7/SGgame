@@ -52,7 +52,7 @@ function renderPodium(top) {
         <span class="podium-place">${place}</span>
         ${playerProfileLink(player, `
           ${playerAvatar(player, "podium-avatar")}
-          <span class="podium-name">${player.nickname}${player.creator_verified ? creatorBadge() : ""}</span>
+          <span class="podium-name">${player.nickname}${player.creator_verified ? creatorBadge() : ""}<small>ID ${player.player_id}</small></span>
         `)}
         <strong>${player.card_count} <small>карточек</small></strong>
       </article>`;
@@ -65,7 +65,7 @@ function renderList(top) {
       <span class="leaderboard-position">${player.position}</span>
       ${playerProfileLink(player, `
         ${playerAvatar(player)}
-        <span class="leaderboard-name">${player.nickname}${player.creator_verified ? creatorBadge() : ""}</span>
+        <span class="leaderboard-name">${player.nickname}${player.creator_verified ? creatorBadge() : ""}<small>ID ${player.player_id}</small></span>
       `)}
       <strong class="leaderboard-card-count">${player.card_count}<small>карточек</small></strong>
     </article>
@@ -82,7 +82,11 @@ async function loadLeaderboard() {
     const { data, error } = await supabaseClient.rpc("get_sg_game_leaderboard");
     if (error) throw error;
 
-    const top = Array.isArray(data?.top) ? data.top : [];
+    if (!data || !Array.isArray(data.top)) {
+      throw new Error("Сервис рейтинга вернул некорректный ответ.");
+    }
+
+    const top = data.top;
     renderPodium(top);
     renderList(top);
     leaderboardStatus.textContent = top.length

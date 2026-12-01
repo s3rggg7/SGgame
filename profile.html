@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#17191d">
+  <meta name="theme-color" content="#11141b">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>Профиль — SG Games</title>
   <meta name="description" content="Профиль игрока и коллекция карточек SG Games.">
-  <link rel="icon" type="image/png" href="assets/favicon.png?v=1">
+  <link rel="icon" type="image/svg+xml" href="assets/sg-games-mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
 <body>
   <header class="header">
     <a class="brand" href="index.html" aria-label="SG Games — главная">
-      <img class="brand-mark" src="assets/logo.png?v=2" alt="" aria-hidden="true">
+      <img class="brand-mark" src="assets/sg-games-mark.svg" alt="" aria-hidden="true">
       <span>SG Games</span>
     </a>
     <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">
@@ -30,6 +30,7 @@
       <a href="collection.html">Коллекция</a>
       <a href="leaderboard.html">Топ</a>
       <a class="active" href="profile.html">Профиль</a>
+      <a href="chats.html">Чаты</a>
     </nav>
     <a class="header-account" href="profile.html" aria-label="Открыть профиль">
       <svg class="header-account-placeholder" viewBox="0 0 24 24" aria-hidden="true">
@@ -62,6 +63,7 @@
         <div class="profile-identity">
           <p class="eyebrow">Игрок</p>
           <h2 id="profile-nickname"></h2>
+          <p class="profile-player-id">ID <strong id="profile-player-id">----</strong></p>
           <p class="profile-subtitle">Ник можно менять, если новый свободен.</p>
           <div class="profile-avatar-actions">
             <input id="profile-avatar-input" type="file" accept="image/png,image/jpeg,image/webp" hidden>
@@ -79,6 +81,38 @@
       </div>
       <p class="profile-password-status" id="profile-password-status" aria-live="polite"></p>
 
+      <section class="profile-privacy" id="profile-privacy">
+        <div>
+          <p class="eyebrow">Настройки аккаунта</p>
+          <h2>Кто может писать</h2>
+          <p>В режиме «Только друзья» личные сообщения могут отправлять лишь игроки из списка друзей.</p>
+        </div>
+        <label class="account-field" for="profile-privacy-mode">
+          <span>Приватность сообщений</span>
+          <select id="profile-privacy-mode">
+            <option value="public">Все игроки</option>
+            <option value="private">Только друзья</option>
+          </select>
+        </label>
+        <p class="profile-privacy-status" id="profile-privacy-status" aria-live="polite"></p>
+      </section>
+
+      <section class="player-directory" aria-labelledby="player-search-title">
+        <div>
+          <p class="eyebrow">Сообщество</p>
+          <h2 id="player-search-title">Найти игрока</h2>
+          <p>Ищи по нику или четырёхзначному ID, чтобы добавить игрока в друзья.</p>
+        </div>
+        <form class="player-search-form" id="player-search-form">
+          <label class="sr-only" for="player-search-input">Ник или ID игрока</label>
+          <input id="player-search-input" type="search" minlength="2" maxlength="32" placeholder="Ник или ID" autocomplete="off" required>
+          <button class="account-button" type="submit">Найти</button>
+        </form>
+        <p class="player-search-status" id="player-search-status" aria-live="polite"></p>
+        <div class="player-search-results" id="player-search-results"></div>
+      </section>
+      <section class="profile-social-actions" id="profile-social-actions" hidden></section>
+
       <form class="profile-claim" id="profile-nickname-form">
         <label class="account-field" for="profile-nickname-input">
           <span>Ник (3–16 символов)</span>
@@ -90,7 +124,7 @@
       </form>
 
       <div class="profile-stats">
-        <div><span>SG-баксы</span><strong id="profile-coins">0</strong></div>
+        <div class="profile-private-stat"><span>SG-баксы</span><strong id="profile-coins">0</strong></div>
         <div><span>Собрано карточек</span><strong id="profile-card-total">0</strong></div>
       </div>
       <p class="profile-status" id="profile-status" aria-live="polite"></p>
@@ -179,7 +213,7 @@
   </dialog>
 
   <footer>
-    <a class="brand footer-brand" href="index.html"><img class="brand-mark" src="assets/logo.png?v=2" alt="" aria-hidden="true"><span>SG Games</span></a>
+    <a class="brand footer-brand" href="index.html"><img class="brand-mark" src="assets/sg-games-mark.svg" alt="" aria-hidden="true"><span>SG Games</span></a>
     <p>© <span id="year"></span> s3rggg7</p>
   </footer>
 

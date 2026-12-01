@@ -11,7 +11,9 @@ const profileAvatarChoose = document.querySelector("#profile-avatar-choose");
 const profileAvatarRemove = document.querySelector("#profile-avatar-remove");
 const profileAvatarStatus = document.querySelector("#profile-avatar-status");
 const profileNickname = document.querySelector("#profile-nickname");
+const profilePlayerId = document.querySelector("#profile-player-id");
 const profileCoins = document.querySelector("#profile-coins");
+const profileCoinsStat = profileCoins.closest(".profile-private-stat");
 const profileCardTotal = document.querySelector("#profile-card-total");
 const profileCardEmpty = document.querySelector("#profile-card-empty");
 const profileCardGrid = document.querySelector("#profile-card-grid");
@@ -22,6 +24,14 @@ const profileDeleteAccount = document.querySelector("#profile-delete-account");
 const profileNicknameForm = document.querySelector("#profile-nickname-form");
 const profileNicknameInput = document.querySelector("#profile-nickname-input");
 const profileNicknameMessage = document.querySelector("#profile-nickname-message");
+const profilePrivacy = document.querySelector("#profile-privacy");
+const profilePrivacyMode = document.querySelector("#profile-privacy-mode");
+const profilePrivacyStatus = document.querySelector("#profile-privacy-status");
+const playerSearchForm = document.querySelector("#player-search-form");
+const playerSearchInput = document.querySelector("#player-search-input");
+const playerSearchStatus = document.querySelector("#player-search-status");
+const playerSearchResults = document.querySelector("#player-search-results");
+const profileSocialActions = document.querySelector("#profile-social-actions");
 const accountDialog = document.querySelector("#account-dialog");
 const deleteAccountDialog = document.querySelector("#delete-account-dialog");
 const deleteAccountForm = document.querySelector("#delete-account-form");
@@ -72,6 +82,8 @@ function setPublicProfileMode(enabled) {
   if (stats) stats.hidden = !enabled;
   if (cards) cards.hidden = !enabled;
   if (profilePasswordStatus) profilePasswordStatus.hidden = enabled;
+  if (profilePrivacy) profilePrivacy.hidden = enabled;
+  if (profileCoinsStat) profileCoinsStat.hidden = enabled;
 
   if (enabled) {
     profileAvatarChoose.disabled = true;
@@ -103,8 +115,17 @@ async function loadPublicProfile(nickname) {
       profileStatus.textContent = "";
       return;
     }
+    if (
+      typeof data.nickname !== "string" ||
+      typeof data.player_id !== "string" ||
+      !/^\d{4}$/.test(data.player_id) ||
+      !["private", "public"].includes(data.privacy_mode)
+    ) {
+      throw new Error("Публичный профиль содержит некорректные данные.");
+    }
 
     profileNickname.replaceChildren(document.createTextNode(data.nickname));
+    profilePlayerId.textContent = data.player_id;
     if (data.creator_verified === true) {
       const creatorBadge = document.createElement("span");
       creatorBadge.className = "creator-badge";
@@ -139,11 +160,8 @@ async function loadPublicProfile(nickname) {
         profileAvatarStatus.textContent = "Не удалось загрузить аватар.";
       }
     }
-    if (Number.isSafeInteger(data.coins) && data.coins >= 0) {
-      profileCoins.textContent = data.coins.toLocaleString("ru-RU");
-    } else {
-      profileCoins.textContent = "0";
-    }
+    profileCoinsStat.hidden = true;
+    renderProfileSocial(data);
     renderOwnedCards(
       data.cards &&
       typeof data.cards === "object" &&
@@ -160,7 +178,7 @@ async function loadPublicProfile(nickname) {
     console.error("Не удалось загрузить публичный профиль.", error);
     profileContent.hidden = true;
     profileGate.hidden = false;
-    profileGateMessage.textContent = "Не удалось загрузить публичный профиль. Выполни миграцию публичных профилей.";
+    profileGateMessage.textContent = "Не удалось загрузить публичный профиль. Проверь подключение и миграции Supabase.";
     profileOpenAccount.hidden = true;
   }
 }
@@ -236,7 +254,7 @@ async function loadProfile(nextSession) {
   try {
     const { data, error } = await supabaseClient
       .from("sg_game_profiles")
-      .select("nickname,coins,cards,avatar_path,creator_verified,avatar_moderation_status")
+      .select("nickname,player_id,privacy_mode,coins,cards,avatar_path,creator_verified,avatar_moderation_status")
       .eq("id", nextSession.user.id)
       .single();
     if (error) throw error;
@@ -245,6 +263,9 @@ async function loadProfile(nextSession) {
     if (
       typeof data.nickname !== "string" ||
       !data.nickname ||
+      typeof data.player_id !== "string" ||
+      !/^\d{4}$/.test(data.player_id) ||
+      !["private", "public"].includes(data.privacy_mode) ||
       !Number.isSafeInteger(data.coins) ||
       data.coins < 0 ||
       !data.cards ||
@@ -257,6 +278,9 @@ async function loadProfile(nextSession) {
     }
 
     profileNickname.replaceChildren(document.createTextNode(data.nickname));
+    profilePlayerId.textContent = data.player_id;
+    profilePrivacyMode.value = data.privacy_mode;
+    profileCoinsStat.hidden = false;
     if (data.creator_verified === true) {
       const creatorBadge = document.createElement("span");
       creatorBadge.className = "creator-badge";
@@ -341,6 +365,199 @@ async function loadProfile(nextSession) {
     return false;
   }
 }
+
+function makeActionButton(label, action, callback) {
+  const button = document.createElement("button");
+  button.className = "account-button";
+  button.type = "button";
+  button.textContent = label;
+  button.addEventListener("click", callback);
+  action.append(button);
+  return button;
+}
+
+function renderFriendControls(container, player, status, signedIn) {
+  const actions = document.createElement("div");
+  actions.className = "player-actions";
+  container.append(actions);
+  if (!signedIn) {
+    const signIn = document.createElement("a");
+    signIn.className = "account-button";
+    signIn.href = "profile.html";
+    signIn.textContent = "Войди, чтобы добавить в друзья";
+    actions.append(signIn);
+    return;
+  }
+
+  if (player.privacy_mode === "public" && status !== "accepted") {
+    const chat = document.createElement("a");
+    chat.className = "account-button account-button-secondary";
+    chat.href = `chats.html?with=${encodeURIComponent(player.player_id)}`;
+    chat.textContent = "Написать";
+    actions.append(chat);
+  }
+
+  if (status === "accepted") {
+    const chat = document.createElement("a");
+    chat.className = "account-button";
+    chat.href = `chats.html?with=${encodeURIComponent(player.player_id)}`;
+    chat.textContent = "Написать";
+    actions.append(chat);
+    makeActionButton("Убрать из друзей", actions, () => updateFriendship(player, "remove", actions));
+    return;
+  }
+
+  if (status === "received") {
+    makeActionButton("Принять заявку", actions, () => updateFriendship(player, "accept", actions));
+    makeActionButton("Отклонить", actions, () => updateFriendship(player, "decline", actions));
+    return;
+  }
+
+  if (status === "sent") {
+    const pending = document.createElement("span");
+    pending.className = "player-friend-status";
+    pending.textContent = "Заявка отправлена";
+    actions.append(pending);
+    return;
+  }
+
+  makeActionButton("Добавить в друзья", actions, () => updateFriendship(player, "request", actions));
+}
+
+async function updateFriendship(player, action, container) {
+  const method = {
+    request: ["request_sg_game_friend", { p_player_id: player.player_id }],
+    accept: ["respond_sg_game_friend", { p_player_id: player.player_id, p_accept: true }],
+    decline: ["respond_sg_game_friend", { p_player_id: player.player_id, p_accept: false }],
+    remove: ["remove_sg_game_friend", { p_player_id: player.player_id }]
+  }[action];
+  if (!method) return;
+
+  const actionButtons = container.querySelectorAll("button");
+  actionButtons.forEach(button => { button.disabled = true; });
+  try {
+    const { error } = await supabaseClient.rpc(method[0], method[1]);
+    if (error) throw error;
+    const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+    if (sessionError) throw sessionError;
+    const { data, error: searchError } = await supabaseClient.rpc("search_sg_game_players", {
+      p_query: player.player_id
+    });
+    if (searchError) throw searchError;
+    if (!data?.[0]) throw new Error("Игрок не найден после изменения дружбы.");
+    const updatedPlayer = data[0];
+    const parent = container.parentElement;
+    container.remove();
+    renderFriendControls(parent, updatedPlayer, updatedPlayer.friendship_status, Boolean(sessionData.session));
+  } catch (error) {
+    console.error("Не удалось обновить список друзей.", error);
+    actionButtons.forEach(button => { button.disabled = false; });
+    const feedback = document.createElement("p");
+    feedback.className = "player-action-error";
+    feedback.textContent = "Не удалось обновить список друзей. Попробуй ещё раз.";
+    container.append(feedback);
+  }
+}
+
+function renderProfileSocial(data) {
+  profileSocialActions.hidden = true;
+  profileSocialActions.replaceChildren();
+  if (data.is_self) return;
+  profileSocialActions.hidden = false;
+  const heading = document.createElement("div");
+  const title = document.createElement("h2");
+  title.textContent = "Связаться с игроком";
+  const description = document.createElement("p");
+  description.textContent = data.privacy_mode === "private"
+    ? "Профиль принимает сообщения только от друзей."
+    : "Этому игроку можно написать напрямую.";
+  heading.append(title, description);
+  profileSocialActions.append(heading);
+  supabaseClient.auth.getSession().then(async ({ data: sessionData, error }) => {
+    if (error) throw error;
+    if (!sessionData.session) {
+      renderFriendControls(profileSocialActions, data, "none", false);
+      return;
+    }
+
+    const { data: results, error: searchError } = await supabaseClient.rpc("search_sg_game_players", {
+      p_query: data.player_id
+    });
+    if (searchError) throw searchError;
+    if (!results?.[0]) throw new Error("Игрок не найден при загрузке статуса дружбы.");
+    const player = results[0];
+    renderFriendControls(profileSocialActions, player, player.friendship_status || "none", true);
+  }).catch(error => {
+    console.error("Не удалось загрузить действия профиля.", error);
+    const status = document.createElement("p");
+    status.className = "player-action-error";
+    status.textContent = "Не удалось загрузить действия профиля.";
+    profileSocialActions.append(status);
+  });
+}
+
+function renderPlayerSearchResult(player, signedIn) {
+  const result = document.createElement("article");
+  result.className = "player-search-result";
+  const identity = document.createElement("div");
+  identity.className = "player-search-identity";
+  const link = document.createElement("a");
+  link.href = `profile.html?nickname=${encodeURIComponent(player.nickname)}`;
+  link.textContent = player.nickname;
+  const id = document.createElement("span");
+  id.textContent = `ID ${player.player_id}`;
+  identity.append(link, id);
+  result.append(identity);
+  renderFriendControls(result, player, player.friendship_status || "none", signedIn);
+  return result;
+}
+
+playerSearchForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!supabaseClient) {
+    playerSearchStatus.textContent = "Сервис аккаунтов ещё не настроен.";
+    return;
+  }
+  const query = playerSearchInput.value.trim();
+  if (query.length < 2) return;
+  playerSearchForm.querySelector("button").disabled = true;
+  playerSearchStatus.textContent = "Ищу игроков...";
+  playerSearchResults.replaceChildren();
+  try {
+    const [{ data: sessionData, error: sessionError }, { data, error }] = await Promise.all([
+      supabaseClient.auth.getSession(),
+      supabaseClient.rpc("search_sg_game_players", { p_query: query })
+    ]);
+    if (sessionError) throw sessionError;
+    if (error) throw error;
+    playerSearchStatus.textContent = data.length ? `Найдено: ${data.length}` : "Игроки не найдены.";
+    data.forEach(player => playerSearchResults.append(renderPlayerSearchResult(player, Boolean(sessionData.session))));
+  } catch (error) {
+    console.error("Не удалось найти игрока.", error);
+    playerSearchStatus.textContent = "Не удалось выполнить поиск. Проверь подключение и миграции.";
+  } finally {
+    playerSearchForm.querySelector("button").disabled = false;
+  }
+});
+
+profilePrivacyMode.addEventListener("change", async () => {
+  const previousMode = profilePrivacyMode.value === "private" ? "public" : "private";
+  profilePrivacyMode.disabled = true;
+  profilePrivacyStatus.textContent = "Сохраняю настройку...";
+  try {
+    const { error } = await supabaseClient.rpc("set_sg_game_privacy_mode", {
+      p_privacy_mode: profilePrivacyMode.value
+    });
+    if (error) throw error;
+    profilePrivacyStatus.textContent = "Настройка сохранена.";
+  } catch (error) {
+    console.error("Не удалось изменить приватность профиля.", error);
+    profilePrivacyMode.value = previousMode;
+    profilePrivacyStatus.textContent = "Не удалось сохранить настройку. Проверь подключение и миграции.";
+  } finally {
+    profilePrivacyMode.disabled = false;
+  }
+});
 
 profileOpenAccount.addEventListener("click", () => {
   if (isPublicProfile) return;
