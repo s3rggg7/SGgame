@@ -1,1 +1,11 @@
-PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgODAwIj4NCiAgPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzE4MjQzZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzQ1NWM4MiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPg0KICA8cmVjdCB3aWR0aD0iNjQwIiBoZWlnaHQ9IjgwMCIgZmlsbD0idXJsKCNiKSIvPg0KICA8cmVjdCB4PSIzOCIgeT0iMzgiIHdpZHRoPSI1NjQiIGhlaWdodD0iNzI0IiByeD0iMzQiIGZpbGw9IiM5MWE4ZDEiIGZpbGwtb3BhY2l0eT0iLjEyIiBzdHJva2U9IiNkY2U3ZmYiIHN0cm9rZS1vcGFjaXR5PSIuNSIgc3Ryb2tlLXdpZHRoPSIxMCIvPg0KICA8cmVjdCB4PSI0MzAiIHk9IjEwNSIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIzOTAiIHJ4PSIxMiIgZmlsbD0iI2Y1ZjFkYyIvPg0KICA8cmVjdCB4PSIzOTIiIHk9IjY2IiB3aWR0aD0iMTk2IiBoZWlnaHQ9IjcyIiByeD0iMTYiIGZpbGw9IiNlODRkM2QiLz4NCiAgPGNpcmNsZSBjeD0iMjc4IiBjeT0iMzE1IiByPSI3MiIgZmlsbD0iI2YyYTU2ZSIvPg0KICA8cGF0aCBkPSJNMTk4IDU4MGMyMC0xNTAgMTAwLTIyNCAxNzYtMjI0IDI4IDAgNTAgMTYgNjQgNDJsLTk4IDgyLTM0IDE1NFoiIGZpbGw9IiMyNjMyNGQiLz4NCiAgPGNpcmNsZSBjeD0iMjc4IiBjeT0iMzE1IiByPSIzNiIgZmlsbD0iIzFiMWUyYSIvPg0KICA8dGV4dCB4PSIzMjAiIHk9IjcwMCIgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNjQiIGZvbnQtd2VpZ2h0PSI5MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPtCi0J7Qp9Cd0KvQmSDQkdCg0J7QodCe0Jo8L3RleHQ+DQo8L3N2Zz4NCg==
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800">
+  <defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#18243f"/><stop offset="1" stop-color="#455c82"/></linearGradient></defs>
+  <rect width="640" height="800" fill="url(#b)"/>
+  <rect x="38" y="38" width="564" height="724" rx="34" fill="#91a8d1" fill-opacity=".12" stroke="#dce7ff" stroke-opacity=".5" stroke-width="10"/>
+  <rect x="430" y="105" width="120" height="390" rx="12" fill="#f5f1dc"/>
+  <rect x="392" y="66" width="196" height="72" rx="16" fill="#e84d3d"/>
+  <circle cx="278" cy="315" r="72" fill="#f2a56e"/>
+  <path d="M198 580c20-150 100-224 176-224 28 0 50 16 64 42l-98 82-34 154Z" fill="#26324d"/>
+  <circle cx="278" cy="315" r="36" fill="#1b1e2a"/>
+  <text x="320" y="700" fill="#fff" font-family="Arial,sans-serif" font-size="64" font-weight="900" text-anchor="middle">ТОЧНЫЙ БРОСОК</text>
+</svg>

@@ -1,1 +1,307 @@
-Y29uc3QgY2hhdExpc3RTdGF0dXMgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCIjY2hhdC1saXN0LXN0YXR1cyIpOw0KY29uc3QgY2hhdExpc3QgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCIjY2hhdC1saXN0Iik7DQpjb25zdCBjaGF0RW1wdHkgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCIjY2hhdC1lbXB0eSIpOw0KY29uc3QgY2hhdEFjdGl2ZSA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoIiNjaGF0LWFjdGl2ZSIpOw0KY29uc3QgY2hhdFBlZXJOYW1lID0gZG9jdW1lbnQucXVlcnlTZWxlY3RvcigiI2NoYXQtcGVlci1uYW1lIik7DQpjb25zdCBjaGF0UGVlcklkID0gZG9jdW1lbnQucXVlcnlTZWxlY3RvcigiI2NoYXQtcGVlci1pZCIpOw0KY29uc3QgY2hhdE1lc3NhZ2VTdGF0dXMgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCIjY2hhdC1tZXNzYWdlLXN0YXR1cyIpOw0KY29uc3QgY2hhdE1lc3NhZ2VzID0gZG9jdW1lbnQucXVlcnlTZWxlY3RvcigiI2NoYXQtbWVzc2FnZXMiKTsNCmNvbnN0IGNoYXRDb21wb3NlID0gZG9jdW1lbnQucXVlcnlTZWxlY3RvcigiI2NoYXQtY29tcG9zZSIpOw0KY29uc3QgY2hhdE1lc3NhZ2VJbnB1dCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoIiNjaGF0LW1lc3NhZ2UtaW5wdXQiKTsNCmNvbnN0IGNoYXRTZW5kID0gZG9jdW1lbnQucXVlcnlTZWxlY3RvcigiI2NoYXQtc2VuZCIpOw0KY29uc3QgcGVvcGxlU2VhcmNoRm9ybSA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoIiNwZW9wbGUtc2VhcmNoLWZvcm0iKTsNCmNvbnN0IHBlb3BsZVNlYXJjaElucHV0ID0gZG9jdW1lbnQucXVlcnlTZWxlY3RvcigiI3Blb3BsZS1zZWFyY2gtaW5wdXQiKTsNCmNvbnN0IHN1cGFiYXNlQ2xpZW50ID0gd2luZG93LnN1cGFiYXNlICYmIHdpbmRvdy5TR19TVVBBQkFTRV9DT05GSUcNCiAgPyB3aW5kb3cuc3VwYWJhc2UuY3JlYXRlQ2xpZW50KA0KICAgIHdpbmRvdy5TR19TVVBBQkFTRV9DT05GSUcudXJsLA0KICAgIHdpbmRvdy5TR19TVVBBQkFTRV9DT05GSUcucHVibGlzaGFibGVLZXkNCiAgKQ0KICA6IG51bGw7DQoNCmxldCBhY3RpdmVQbGF5ZXIgPSBudWxsOw0KbGV0IHNlc3Npb24gPSBudWxsOw0KbGV0IGFsbFBlb3BsZSA9IFtdOw0KbGV0IHVucmVhZEJ5UGxheWVyID0gbmV3IE1hcCgpOw0KbGV0IHJlcXVlc3RDb3VudCA9IDA7DQoNCmZ1bmN0aW9uIG1lc3NhZ2VFcnJvcihlcnJvcikgew0KICBpZiAoZXJyb3IubWVzc2FnZSA9PT0gInJlY2lwaWVudF9wcml2YXRlIikgew0KICAgIHJldHVybiAi0K3RgtC+0YIg0LjQs9GA0L7QuiDQv9GA0LjQvdC40LzQsNC10YIg0YHQvtC+0LHRidC10L3QuNGPINGC0L7Qu9GM0LrQviDQvtGCINC00YDRg9C30LXQuS4g0KHQvdCw0YfQsNC70LAg0LTQvtCx0LDQstGMINC10LPQviDQsiDQtNGA0YPQt9GM0Y8uIjsNCiAgfQ0KICBpZiAoZXJyb3IubWVzc2FnZSA9PT0gImF1dGhlbnRpY2F0aW9uX3JlcXVpcmVkIikgew0KICAgIHJldHVybiAi0JLQvtC50LTQuCDQsiDQsNC60LrQsNGD0L3Rgiwg0YfRgtC+0LHRiyDQv9C+0LvRjNC30L7QstCw0YLRjNGB0Y8g0YfQsNGC0LDQvNC4LiI7DQogIH0NCiAgcmV0dXJuICLQndC1INGD0LTQsNC70L7RgdGMINCy0YvQv9C+0LvQvdC40YLRjCDQtNC10LnRgdGC0LLQuNC1LiDQn9GA0L7QstC10YDRjCDQv9C+0LTQutC70Y7Rh9C10L3QuNC1INC4INC90LDRgdGC0YDQvtC50LrQuCDQsNC60LrQsNGD0L3RgtCwLiI7DQp9DQoNCmZ1bmN0aW9uIHNob3dTaWduSW5SZXF1aXJlZCgpIHsNCiAgY2hhdExpc3QucmVwbGFjZUNoaWxkcmVuKCk7DQogIGNoYXRMaXN0U3RhdHVzLnRleHRDb250ZW50ID0gIiI7DQogIGNvbnN0IHByb21wdCA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoInAiKTsNCiAgcHJvbXB0LmNsYXNzTmFtZSA9ICJjaGF0LXNpZ24taW4iOw0KICBwcm9tcHQuYXBwZW5kKCLQktC+0LnQtNC4INCyINCw0LrQutCw0YPQvdGCLCDRh9GC0L7QsdGLINGH0LjRgtCw0YLRjCDQuCDQvtGC0L/RgNCw0LLQu9GP0YLRjCDRgdC+0L7QsdGJ0LXQvdC40Y8uICIpOw0KICBjb25zdCBsaW5rID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgiYSIpOw0KICBsaW5rLmhyZWYgPSAicHJvZmlsZS5odG1sIjsNCiAgbGluay50ZXh0Q29udGVudCA9ICLQntGC0LrRgNGL0YLRjCDQv9GA0L7RhNC40LvRjCI7DQogIHByb21wdC5hcHBlbmQobGluayk7DQogIGNoYXRMaXN0LmFwcGVuZChwcm9tcHQpOw0KfQ0KDQpmdW5jdGlvbiByZW5kZXJNZXNzYWdlKG1lc3NhZ2UpIHsNCiAgY29uc3QgaXRlbSA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoImFydGljbGUiKTsNCiAgaXRlbS5jbGFzc05hbWUgPSBgY2hhdC1tZXNzYWdlJHttZXNzYWdlLm1pbmUgPyAiIGlzLW1pbmUiIDogIiJ9YDsNCiAgY29uc3QgYm9keSA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoInAiKTsNCiAgYm9keS50ZXh0Q29udGVudCA9IG1lc3NhZ2UuYm9keTsNCiAgY29uc3QgdGltZSA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoInRpbWUiKTsNCiAgY29uc3QgZGF0ZSA9IG5ldyBEYXRlKG1lc3NhZ2UuY3JlYXRlZF9hdCk7DQogIHRpbWUuZGF0ZVRpbWUgPSBkYXRlLnRvSVNPU3RyaW5nKCk7DQogIHRpbWUudGV4dENvbnRlbnQgPSBuZXcgSW50bC5EYXRlVGltZUZvcm1hdCgicnUtUlUiLCB7DQogICAgaG91cjogIjItZGlnaXQiLA0KICAgIG1pbnV0ZTogIjItZGlnaXQiDQogIH0pLmZvcm1hdChkYXRlKTsNCiAgaXRlbS5hcHBlbmQoYm9keSwgdGltZSk7DQogIHJldHVybiBpdGVtOw0KfQ0KDQphc3luYyBmdW5jdGlvbiBsb2FkTWVzc2FnZXMocGxheWVyKSB7DQogIGNoYXRNZXNzYWdlU3RhdHVzLnRleHRDb250ZW50ID0gItCX0LDQs9GA0YPQttCw0Y4g0YHQvtC+0LHRidC10L3QuNGPLi4uIjsNCiAgY2hhdE1lc3NhZ2VzLnJlcGxhY2VDaGlsZHJlbigpOw0KICBjb25zdCB7IGRhdGEsIGVycm9yIH0gPSBhd2FpdCBzdXBhYmFzZUNsaWVudC5ycGMoImdldF9zZ19nYW1lX21lc3NhZ2VzIiwgew0KICAgIHBfcGxheWVyX2lkOiBwbGF5ZXIucGxheWVyX2lkDQogIH0pOw0KICBpZiAoZXJyb3IpIHRocm93IGVycm9yOw0KICBpZiAoIUFycmF5LmlzQXJyYXkoZGF0YSkpIHRocm93IG5ldyBFcnJvcigiaW52YWxpZF9tZXNzYWdlc19yZXNwb25zZSIpOw0KICBkYXRhLmZvckVhY2gobWVzc2FnZSA9PiBjaGF0TWVzc2FnZXMuYXBwZW5kKHJlbmRlck1lc3NhZ2UobWVzc2FnZSkpKTsNCiAgY2hhdE1lc3NhZ2VzLnNjcm9sbFRvcCA9IGNoYXRNZXNzYWdlcy5zY3JvbGxIZWlnaHQ7DQogIGNoYXRNZXNzYWdlU3RhdHVzLnRleHRDb250ZW50ID0gZGF0YS5sZW5ndGggPyAiIiA6ICLQn9C+0LrQsCDQvdC10YIg0YHQvtC+0LHRidC10L3QuNC5LiDQndCw0L/QuNGI0Lgg0L/QtdGA0LLRi9C8LiI7DQp9DQoNCmFzeW5jIGZ1bmN0aW9uIGxvYWRDaGF0TGlzdCgpIHsNCiAgY29uc3QgW3sgZGF0YTogcGVvcGxlLCBlcnJvcjogcGVvcGxlRXJyb3IgfSwgeyBkYXRhOiBjaGF0cywgZXJyb3I6IGNoYXRzRXJyb3IgfSwgeyBkYXRhOiBzdW1tYXJ5LCBlcnJvcjogc3VtbWFyeUVycm9yIH1dID0gYXdhaXQgUHJvbWlzZS5hbGwoWw0KICAgIHN1cGFiYXNlQ2xpZW50LnJwYygic2VhcmNoX3NnX2dhbWVfcGxheWVycyIsIHsgcF9xdWVyeTogIiIgfSksDQogICAgc3VwYWJhc2VDbGllbnQucnBjKCJnZXRfc2dfZ2FtZV9jaGF0cyIpLA0KICAgIHN1cGFiYXNlQ2xpZW50LnJwYygiZ2V0X3NnX2dhbWVfcGVvcGxlX3N1bW1hcnkiKQ0KICBdKTsNCiAgaWYgKHBlb3BsZUVycm9yKSB0aHJvdyBwZW9wbGVFcnJvcjsNCiAgaWYgKGNoYXRzRXJyb3IpIHRocm93IGNoYXRzRXJyb3I7DQogIGlmIChzdW1tYXJ5RXJyb3IpIHRocm93IHN1bW1hcnlFcnJvcjsNCiAgaWYgKCFBcnJheS5pc0FycmF5KHBlb3BsZSkgfHwgIUFycmF5LmlzQXJyYXkoY2hhdHMpIHx8ICFzdW1tYXJ5KSB0aHJvdyBuZXcgRXJyb3IoImludmFsaWRfcGVvcGxlX3Jlc3BvbnNlIik7DQogIGFsbFBlb3BsZSA9IHBlb3BsZTsNCiAgcmVxdWVzdENvdW50ID0gTnVtYmVyKHN1bW1hcnkuaW5jb21pbmdfZnJpZW5kX3JlcXVlc3RzKSB8fCAwOw0KICB1bnJlYWRCeVBsYXllciA9IG5ldyBNYXAoKTsNCiAgY2hhdHMuZm9yRWFjaChjaGF0ID0+IHVucmVhZEJ5UGxheWVyLnNldChjaGF0LnBsYXllcl9pZCwgTnVtYmVyKGNoYXQudW5yZWFkX2NvdW50KSB8fCAwKSk7DQogIHVwZGF0ZVBlb3BsZUJhZGdlKE51bWJlcihzdW1tYXJ5LmluY29taW5nX2ZyaWVuZF9yZXF1ZXN0cykgKyBOdW1iZXIoc3VtbWFyeS51bnJlYWRfbWVzc2FnZXMpKTsNCiAgY2hhdExpc3QucmVwbGFjZUNoaWxkcmVuKCk7DQogIHJlbmRlclBlb3BsZUdyb3VwcyhhbGxQZW9wbGUsIGNoYXRzKTsNCn0NCg0KZnVuY3Rpb24gZmlsdGVyUGVvcGxlKHF1ZXJ5KSB7DQogIGNvbnN0IG5vcm1hbGl6ZWQgPSBxdWVyeS50cmltKCkudG9Mb2NhbGVMb3dlckNhc2UoInJ1Iik7DQogIGlmICghbm9ybWFsaXplZCkgew0KICAgIHJlbmRlclBlb3BsZUdyb3VwcyhhbGxQZW9wbGUsIFtdKTsNCiAgICByZXR1cm47DQogIH0NCiAgY29uc3QgbWF0Y2hlcyA9IGFsbFBlb3BsZS5maWx0ZXIocGxheWVyID0+DQogICAgcGxheWVyLm5pY2tuYW1lLnRvTG9jYWxlTG93ZXJDYXNlKCJydSIpLmluY2x1ZGVzKG5vcm1hbGl6ZWQpIHx8DQogICAgcGxheWVyLnBsYXllcl9pZC5pbmNsdWRlcyhub3JtYWxpemVkKQ0KICApOw0KICBjaGF0TGlzdC5yZXBsYWNlQ2hpbGRyZW4oKTsNCiAgcmVuZGVyUGVvcGxlR3JvdXBzKG1hdGNoZXMsIFtdKTsNCiAgY2hhdExpc3RTdGF0dXMudGV4dENvbnRlbnQgPSBtYXRjaGVzLmxlbmd0aA0KICAgID8gYNCd0LDQudC00LXQvdC+OiAke21hdGNoZXMubGVuZ3RofWANCiAgICA6ICLQmNCz0YDQvtC60Lgg0L3QtSDQvdCw0LnQtNC10L3Riy4iOw0KfQ0KDQpmdW5jdGlvbiBhdmF0YXJNYXJrdXAocGxheWVyKSB7DQogIGNvbnN0IGxldHRlciA9IEFycmF5LmZyb20ocGxheWVyLm5pY2tuYW1lKVswXT8udG9Mb2NhbGVVcHBlckNhc2UoInJ1IikgfHwgIj8iOw0KICBpZiAoIXBsYXllci5hdmF0YXJfcGF0aCkgcmV0dXJuIGA8c3BhbiBjbGFzcz0icGVvcGxlLWF2YXRhci1sZXR0ZXIiPiR7bGV0dGVyfTwvc3Bhbj5gOw0KICBjb25zdCB1cmwgPSBzdXBhYmFzZUNsaWVudC5zdG9yYWdlLmZyb20oInNnLWdhbWUtYXZhdGFycyIpLmdldFB1YmxpY1VybChwbGF5ZXIuYXZhdGFyX3BhdGgpLmRhdGEucHVibGljVXJsOw0KICByZXR1cm4gYDxpbWcgc3JjPSIke3VybH0iIGFsdD0iIj5gOw0KfQ0KDQpmdW5jdGlvbiB1cGRhdGVQZW9wbGVCYWRnZShjb3VudCkgew0KICBkb2N1bWVudC5xdWVyeVNlbGVjdG9yQWxsKCIjcGVvcGxlLW5hdi1iYWRnZSIpLmZvckVhY2goYmFkZ2UgPT4gew0KICAgIGJhZGdlLmhpZGRlbiA9ICFjb3VudDsNCiAgICBiYWRnZS50ZXh0Q29udGVudCA9IFN0cmluZyhjb3VudCk7DQogIH0pOw0KfQ0KDQpmdW5jdGlvbiByZW5kZXJQZW9wbGVHcm91cHMocGVvcGxlLCBjaGF0cykgew0KICBjb25zdCBjaGF0QnlJZCA9IG5ldyBNYXAoY2hhdHMubWFwKGNoYXQgPT4gW2NoYXQucGxheWVyX2lkLCBjaGF0XSkpOw0KICBjb25zdCBmcmllbmRzID0gcGVvcGxlLmZpbHRlcihwbGF5ZXIgPT4gcGxheWVyLmZyaWVuZHNoaXBfc3RhdHVzID09PSAiYWNjZXB0ZWQiKTsNCiAgY29uc3QgcmVxdWVzdHMgPSBwZW9wbGUuZmlsdGVyKHBsYXllciA9PiBwbGF5ZXIuZnJpZW5kc2hpcF9zdGF0dXMgPT09ICJyZWNlaXZlZCIpOw0KICBjb25zdCBvdGhlcnMgPSBwZW9wbGUuZmlsdGVyKHBsYXllciA9PiBwbGF5ZXIuZnJpZW5kc2hpcF9zdGF0dXMgIT09ICJhY2NlcHRlZCIpOw0KICBjb25zdCBzb3J0ZWRGcmllbmRzID0gWy4uLmZyaWVuZHNdLnNvcnQoKGEsIGIpID0+IHsNCiAgICBjb25zdCBhQ2hhdCA9IGNoYXRCeUlkLmdldChhLnBsYXllcl9pZCk7DQogICAgY29uc3QgYkNoYXQgPSBjaGF0QnlJZC5nZXQoYi5wbGF5ZXJfaWQpOw0KICAgIGlmICghYUNoYXQgJiYgYkNoYXQpIHJldHVybiAxOw0KICAgIGlmIChhQ2hhdCAmJiAhYkNoYXQpIHJldHVybiAtMTsNCiAgICByZXR1cm4gKGJDaGF0Py5sYXN0X21lc3NhZ2VfYXQgPyBEYXRlLnBhcnNlKGJDaGF0Lmxhc3RfbWVzc2FnZV9hdCkgOiAwKSAtIChhQ2hhdD8ubGFzdF9tZXNzYWdlX2F0ID8gRGF0ZS5wYXJzZShhQ2hhdC5sYXN0X21lc3NhZ2VfYXQpIDogMCk7DQogIH0pOw0KDQogIGNvbnN0IHJlbmRlclNlY3Rpb24gPSAodGl0bGUsIGl0ZW1zLCByZWNlaXZlZCA9IGZhbHNlKSA9PiB7DQogICAgaWYgKCFpdGVtcy5sZW5ndGgpIHJldHVybjsNCiAgICBjb25zdCBzZWN0aW9uID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgic2VjdGlvbiIpOw0KICAgIHNlY3Rpb24uY2xhc3NOYW1lID0gInBlb3BsZS1saXN0LXNlY3Rpb24iOw0KICAgIGNvbnN0IGhlYWRpbmcgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCJoMyIpOw0KICAgIGhlYWRpbmcudGV4dENvbnRlbnQgPSByZWNlaXZlZCA/IGAke3RpdGxlfSAoJHtpdGVtcy5sZW5ndGh9KWAgOiB0aXRsZTsNCiAgICBzZWN0aW9uLmFwcGVuZChoZWFkaW5nKTsNCiAgICBpdGVtcy5mb3JFYWNoKHBsYXllciA9PiB7DQogICAgICBjb25zdCBjaGF0ID0gY2hhdEJ5SWQuZ2V0KHBsYXllci5wbGF5ZXJfaWQpOw0KICAgICAgY29uc3QgYnV0dG9uID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgiYnV0dG9uIik7DQogICAgICBidXR0b24udHlwZSA9ICJidXR0b24iOw0KICAgICAgYnV0dG9uLmNsYXNzTmFtZSA9IGBwZW9wbGUtbGlzdC1pdGVtJHthY3RpdmVQbGF5ZXI/LnBsYXllcl9pZCA9PT0gcGxheWVyLnBsYXllcl9pZCA/ICIgaXMtYWN0aXZlIiA6ICIifSR7cmVjZWl2ZWQgPyAiIGlzLXJlcXVlc3QiIDogIiJ9YDsNCiAgICAgIGJ1dHRvbi5pbm5lckhUTUwgPSBgDQogICAgICAgIDxzcGFuIGNsYXNzPSJwZW9wbGUtYXZhdGFyIj4ke2F2YXRhck1hcmt1cChwbGF5ZXIpfTwvc3Bhbj4NCiAgICAgICAgPHNwYW4gY2xhc3M9InBlb3BsZS1wZXJzb24iPg0KICAgICAgICAgIDxzdHJvbmc+JHtlc2NhcGVIdG1sKHBsYXllci5uaWNrbmFtZSl9PC9zdHJvbmc+DQogICAgICAgICAgPHNtYWxsPklEICR7cGxheWVyLnBsYXllcl9pZH08L3NtYWxsPg0KICAgICAgICAgIDxzcGFuPiR7cmVjZWl2ZWQgPyAi0J7RgtC/0YDQsNCy0LjQuyjQsCkg0LfQsNGP0LLQutGDIiA6IGNoYXQ/Lmxhc3RfbWVzc2FnZSB8fCAocGxheWVyLmZyaWVuZHNoaXBfc3RhdHVzID09PSAiYWNjZXB0ZWQiID8gItCU0YDRg9CzIiA6ICLQnNC+0LbQvdC+INC90LDQv9C40YHQsNGC0YwiICl9PC9zcGFuPg0KICAgICAgICA8L3NwYW4+DQogICAgICAgICR7Y2hhdD8ubGFzdF9tZXNzYWdlX2F0ID8gYDx0aW1lPiR7bmV3IEludGwuRGF0ZVRpbWVGb3JtYXQoInJ1LVJVIix7ZGF5OiJudW1lcmljIixtb250aDoic2hvcnQifSkuZm9ybWF0KG5ldyBEYXRlKGNoYXQubGFzdF9tZXNzYWdlX2F0KSl9PC90aW1lPmAgOiAiIn0NCiAgICAgICAgJHt1bnJlYWRCeVBsYXllci5nZXQocGxheWVyLnBsYXllcl9pZCkgPyBgPGIgY2xhc3M9InBlb3BsZS11bnJlYWQtbWFyayI+JHt1bnJlYWRCeVBsYXllci5nZXQocGxheWVyLnBsYXllcl9pZCl9PC9iPmAgOiAiIn0NCiAgICAgICAgJHtyZWNlaXZlZCA/ICc8YiBjbGFzcz0icGVvcGxlLXJlcXVlc3QtbWFyayI+0JfQsNGP0LLQutCwPC9iPicgOiAiIn0NCiAgICAgIGA7DQogICAgICBidXR0b24uYWRkRXZlbnRMaXN0ZW5lcigiY2xpY2siLCAoKSA9PiBvcGVuQ29udmVyc2F0aW9uKHsuLi5wbGF5ZXIsIC4uLmNoYXQsIHBsYXllcl9pZDogcGxheWVyLnBsYXllcl9pZH0pLmNhdGNoKGVycm9yID0+IHsNCiAgICAgICAgY2hhdE1lc3NhZ2VTdGF0dXMudGV4dENvbnRlbnQgPSBtZXNzYWdlRXJyb3IoZXJyb3IpOw0KICAgICAgfSkpOw0KICAgICAgc2VjdGlvbi5hcHBlbmQoYnV0dG9uKTsNCiAgICB9KTsNCiAgICBjaGF0TGlzdC5hcHBlbmQoc2VjdGlvbik7DQogIH07DQoNCiAgaWYgKHJlcXVlc3RzLmxlbmd0aCkgcmVuZGVyU2VjdGlvbigi0JfQsNGP0LLQutC4INCyINC00YDRg9C30YzRjyIsIHJlcXVlc3RzLCB0cnVlKTsNCiAgaWYgKHNvcnRlZEZyaWVuZHMubGVuZ3RoKSByZW5kZXJTZWN0aW9uKCLQlNGA0YPQt9GM0Y8iLCBzb3J0ZWRGcmllbmRzKTsNCiAgaWYgKG90aGVycy5sZW5ndGgpIHJlbmRlclNlY3Rpb24oItCU0YDRg9Cz0LjQtSDQuNCz0YDQvtC60LgiLCBvdGhlcnMuZmlsdGVyKHBsYXllciA9PiBwbGF5ZXIuZnJpZW5kc2hpcF9zdGF0dXMgIT09ICJyZWNlaXZlZCIpKTsNCiAgY2hhdExpc3RTdGF0dXMudGV4dENvbnRlbnQgPSBgJHtwZW9wbGUubGVuZ3RofSAke3Blb3BsZS5sZW5ndGggPT09IDEgPyAi0LjQs9GA0L7QuiIgOiAi0LjQs9GA0L7QutC+0LIifWA7DQp9DQoNCmlmIChwZW9wbGVTZWFyY2hGb3JtKSB7DQogIHBlb3BsZVNlYXJjaEZvcm0uYWRkRXZlbnRMaXN0ZW5lcigic3VibWl0IiwgZXZlbnQgPT4gZXZlbnQucHJldmVudERlZmF1bHQoKSk7DQogIHBlb3BsZVNlYXJjaElucHV0LmFkZEV2ZW50TGlzdGVuZXIoImlucHV0IiwgKCkgPT4gZmlsdGVyUGVvcGxlKHBlb3BsZVNlYXJjaElucHV0LnZhbHVlKSk7DQp9DQoNCmZ1bmN0aW9uIGVzY2FwZUh0bWwodmFsdWUpIHsNCiAgcmV0dXJuIFN0cmluZyh2YWx1ZSkucmVwbGFjZSgvWyY8PiInXS9nLCBjaGFyID0+ICh7ICImIjogIiZhbXA7IiwgIjwiOiAiJmx0OyIsICI+IjogIiZndDsiLCAnIic6ICImcXVvdDsiLCAiJyI6ICImIzM5OyIgfVtjaGFyXSkpOw0KfQ0KDQphc3luYyBmdW5jdGlvbiBvcGVuQ29udmVyc2F0aW9uKHBsYXllcikgew0KICBpZiAoYWN0aXZlUGxheWVyPy5wbGF5ZXJfaWQgIT09IHBsYXllci5wbGF5ZXJfaWQpIGNoYXRNZXNzYWdlSW5wdXQudmFsdWUgPSAiIjsNCiAgYWN0aXZlUGxheWVyID0gcGxheWVyOw0KICBjaGF0RW1wdHkuaGlkZGVuID0gdHJ1ZTsNCiAgY2hhdEFjdGl2ZS5oaWRkZW4gPSBmYWxzZTsNCiAgY2hhdFBlZXJOYW1lLnRleHRDb250ZW50ID0gcGxheWVyLm5pY2tuYW1lOw0KICBjaGF0UGVlck5hbWUuaHJlZiA9IGBwcm9maWxlLmh0bWw/bmlja25hbWU9JHtlbmNvZGVVUklDb21wb25lbnQocGxheWVyLm5pY2tuYW1lKX1gOw0KICBjaGF0UGVlcklkLnRleHRDb250ZW50ID0gYElEICR7cGxheWVyLnBsYXllcl9pZH1gOw0KICBjb25zdCBleGlzdGluZ0FjdGlvbnMgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCIjY2hhdC1wZWVyLWFjdGlvbnMiKTsNCiAgaWYgKGV4aXN0aW5nQWN0aW9ucykgZXhpc3RpbmdBY3Rpb25zLnJlbW92ZSgpOw0KICBpZiAocGxheWVyLmZyaWVuZHNoaXBfc3RhdHVzID09PSAicmVjZWl2ZWQiKSB7DQogICAgY29uc3QgYWN0aW9ucyA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoImRpdiIpOw0KICAgIGFjdGlvbnMuaWQgPSAiY2hhdC1wZWVyLWFjdGlvbnMiOw0KICAgIGFjdGlvbnMuY2xhc3NOYW1lID0gImNoYXQtcGVlci1hY3Rpb25zIjsNCiAgICBjb25zdCBhY2NlcHQgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCJidXR0b24iKTsNCiAgICBhY2NlcHQudHlwZSA9ICJidXR0b24iOw0KICAgIGFjY2VwdC5jbGFzc05hbWUgPSAiYWNjb3VudC1idXR0b24iOw0KICAgIGFjY2VwdC50ZXh0Q29udGVudCA9ICLQn9GA0LjQvdGP0YLRjCDQt9Cw0Y/QstC60YMiOw0KICAgIGFjY2VwdC5hZGRFdmVudExpc3RlbmVyKCJjbGljayIsIGFzeW5jICgpID0+IHsNCiAgICAgIGFjY2VwdC5kaXNhYmxlZCA9IHRydWU7DQogICAgICBjb25zdCB7IGVycm9yIH0gPSBhd2FpdCBzdXBhYmFzZUNsaWVudC5ycGMoInJlc3BvbmRfc2dfZ2FtZV9mcmllbmQiLCB7IHBfcGxheWVyX2lkOiBwbGF5ZXIucGxheWVyX2lkLCBwX2FjY2VwdDogdHJ1ZSB9KTsNCiAgICAgIGlmICghZXJyb3IpIGF3YWl0IGxvYWRDaGF0TGlzdCgpOw0KICAgICAgZWxzZSBjaGF0TWVzc2FnZVN0YXR1cy50ZXh0Q29udGVudCA9ICLQndC1INGD0LTQsNC70L7RgdGMINC/0YDQuNC90Y/RgtGMINC30LDRj9Cy0LrRgy4iOw0KICAgIH0pOw0KICAgIGNvbnN0IGRlY2xpbmUgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCJidXR0b24iKTsNCiAgICBkZWNsaW5lLnR5cGUgPSAiYnV0dG9uIjsNCiAgICBkZWNsaW5lLmNsYXNzTmFtZSA9ICJhY2NvdW50LWJ1dHRvbiBhY2NvdW50LXNpZ25vdXQiOw0KICAgIGRlY2xpbmUudGV4dENvbnRlbnQgPSAi0J7RgtC60LvQvtC90LjRgtGMIjsNCiAgICBkZWNsaW5lLmFkZEV2ZW50TGlzdGVuZXIoImNsaWNrIiwgYXN5bmMgKCkgPT4gew0KICAgICAgZGVjbGluZS5kaXNhYmxlZCA9IHRydWU7DQogICAgICBjb25zdCB7IGVycm9yIH0gPSBhd2FpdCBzdXBhYmFzZUNsaWVudC5ycGMoInJlc3BvbmRfc2dfZ2FtZV9mcmllbmQiLCB7IHBfcGxheWVyX2lkOiBwbGF5ZXIucGxheWVyX2lkLCBwX2FjY2VwdDogZmFsc2UgfSk7DQogICAgICBpZiAoIWVycm9yKSBhd2FpdCBsb2FkQ2hhdExpc3QoKTsNCiAgICAgIGVsc2UgY2hhdE1lc3NhZ2VTdGF0dXMudGV4dENvbnRlbnQgPSAi0J3QtSDRg9C00LDQu9C+0YHRjCDQvtGC0LrQu9C+0L3QuNGC0Ywg0LfQsNGP0LLQutGDLiI7DQogICAgfSk7DQogICAgYWN0aW9ucy5hcHBlbmQoYWNjZXB0LCBkZWNsaW5lKTsNCiAgICBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCIuY2hhdC1oZWFkZXIiKS5hcHBlbmQoYWN0aW9ucyk7DQogIH0NCiAgYXdhaXQgc3VwYWJhc2VDbGllbnQucnBjKCJtYXJrX3NnX2dhbWVfbWVzc2FnZXNfcmVhZCIsIHsgcF9wbGF5ZXJfaWQ6IHBsYXllci5wbGF5ZXJfaWQgfSkuY2F0Y2goKCkgPT4ge30pOw0KICBhd2FpdCBsb2FkQ2hhdExpc3QoKTsNCiAgY29uc3QgY2FuV3JpdGUgPSBwbGF5ZXIucHJpdmFjeV9tb2RlICE9PSAicHJpdmF0ZSIgfHwgcGxheWVyLmZyaWVuZHNoaXBfc3RhdHVzID09PSAiYWNjZXB0ZWQiOw0KICBjaGF0Q29tcG9zZS5oaWRkZW4gPSAhY2FuV3JpdGU7DQogIGNoYXRNZXNzYWdlSW5wdXQuZGlzYWJsZWQgPSAhY2FuV3JpdGU7DQogIGNoYXRTZW5kLmRpc2FibGVkID0gIWNhbldyaXRlOw0KICBpZiAoIWNhbldyaXRlKSB7DQogICAgY2hhdE1lc3NhZ2VTdGF0dXMudGV4dENvbnRlbnQgPSAi0K3RgtC+0YIg0LjQs9GA0L7QuiDQv9GA0LjQvdC40LzQsNC10YIg0YHQvtC+0LHRidC10L3QuNGPINGC0L7Qu9GM0LrQviDQvtGCINC00YDRg9C30LXQuS4g0J7RgtC/0YDQsNCy0Ywg0LfQsNGP0LLQutGDINCyINC00YDRg9C30YzRjyDQuNC3INC10LPQviDQv9GA0L7RhNC40LvRjy4iOw0KICB9DQogIGF3YWl0IGxvYWRNZXNzYWdlcyhwbGF5ZXIpOw0KICBpZiAoIWNhbldyaXRlKSB7DQogICAgY2hhdE1lc3NhZ2VTdGF0dXMudGV4dENvbnRlbnQgPSAi0K3RgtC+0YIg0LjQs9GA0L7QuiDQv9GA0LjQvdC40LzQsNC10YIg0YHQvtC+0LHRidC10L3QuNGPINGC0L7Qu9GM0LrQviDQvtGCINC00YDRg9C30LXQuS4g0J7RgtC/0YDQsNCy0Ywg0LfQsNGP0LLQutGDINCyINC00YDRg9C30YzRjyDQuNC3INC10LPQviDQv9GA0L7RhNC40LvRjy4iOw0KICB9DQogIGF3YWl0IGxvYWRDaGF0TGlzdCgpOw0KfQ0KDQphc3luYyBmdW5jdGlvbiBmaW5kUGxheWVyKHBsYXllcklkKSB7DQogIGNvbnN0IHsgZGF0YSwgZXJyb3IgfSA9IGF3YWl0IHN1cGFiYXNlQ2xpZW50LnJwYygic2VhcmNoX3NnX2dhbWVfcGxheWVycyIsIHsNCiAgICBwX3F1ZXJ5OiBwbGF5ZXJJZA0KICB9KTsNCiAgaWYgKGVycm9yKSB0aHJvdyBlcnJvcjsNCiAgaWYgKCFBcnJheS5pc0FycmF5KGRhdGEpIHx8ICFkYXRhWzBdKSB0aHJvdyBuZXcgRXJyb3IoInBsYXllcl9ub3RfZm91bmQiKTsNCiAgcmV0dXJuIGRhdGFbMF07DQp9DQoNCmNoYXRDb21wb3NlLmFkZEV2ZW50TGlzdGVuZXIoInN1Ym1pdCIsIGFzeW5jIGV2ZW50ID0+IHsNCiAgZXZlbnQucHJldmVudERlZmF1bHQoKTsNCiAgaWYgKCFhY3RpdmVQbGF5ZXIgfHwgIXNlc3Npb24pIHJldHVybjsNCiAgY29uc3QgYm9keSA9IGNoYXRNZXNzYWdlSW5wdXQudmFsdWUudHJpbSgpOw0KICBpZiAoIWJvZHkpIHJldHVybjsNCiAgY2hhdFNlbmQuZGlzYWJsZWQgPSB0cnVlOw0KICBjaGF0TWVzc2FnZVN0YXR1cy50ZXh0Q29udGVudCA9ICLQntGC0L/RgNCw0LLQu9GP0Y4uLi4iOw0KICB0cnkgew0KICAgIGNvbnN0IHsgZXJyb3IgfSA9IGF3YWl0IHN1cGFiYXNlQ2xpZW50LnJwYygic2VuZF9zZ19nYW1lX21lc3NhZ2UiLCB7DQogICAgICBwX3BsYXllcl9pZDogYWN0aXZlUGxheWVyLnBsYXllcl9pZCwNCiAgICAgIHBfYm9keTogYm9keQ0KICAgIH0pOw0KICAgIGlmIChlcnJvcikgdGhyb3cgZXJyb3I7DQogICAgY2hhdE1lc3NhZ2VJbnB1dC52YWx1ZSA9ICIiOw0KICAgIGF3YWl0IGxvYWRNZXNzYWdlcyhhY3RpdmVQbGF5ZXIpOw0KICAgIGF3YWl0IGxvYWRDaGF0TGlzdCgpOw0KICB9IGNhdGNoIChlcnJvcikgew0KICAgIGNvbnNvbGUuZXJyb3IoItCd0LUg0YPQtNCw0LvQvtGB0Ywg0L7RgtC/0YDQsNCy0LjRgtGMINGB0L7QvtCx0YnQtdC90LjQtS4iLCBlcnJvcik7DQogICAgY2hhdE1lc3NhZ2VTdGF0dXMudGV4dENvbnRlbnQgPSBtZXNzYWdlRXJyb3IoZXJyb3IpOw0KICB9IGZpbmFsbHkgew0KICAgIGNoYXRTZW5kLmRpc2FibGVkID0gZmFsc2U7DQogIH0NCn0pOw0KDQphc3luYyBmdW5jdGlvbiBpbml0aWFsaXplQ2hhdHMoKSB7DQogIGlmICghc3VwYWJhc2VDbGllbnQpIHsNCiAgICBjaGF0TGlzdFN0YXR1cy50ZXh0Q29udGVudCA9ICLQodC10YDQstC40YEg0LDQutC60LDRg9C90YLQvtCyINC10YnRkSDQvdC1INC90LDRgdGC0YDQvtC10L0uIjsNCiAgICByZXR1cm47DQogIH0NCg0KICB0cnkgew0KICAgIGNvbnN0IHsgZGF0YSwgZXJyb3IgfSA9IGF3YWl0IHN1cGFiYXNlQ2xpZW50LmF1dGguZ2V0U2Vzc2lvbigpOw0KICAgIGlmIChlcnJvcikgdGhyb3cgZXJyb3I7DQogICAgc2Vzc2lvbiA9IGRhdGEuc2Vzc2lvbjsNCiAgICBpZiAoIXNlc3Npb24pIHsNCiAgICAgIHNob3dTaWduSW5SZXF1aXJlZCgpOw0KICAgICAgY2hhdEVtcHR5LmhpZGRlbiA9IGZhbHNlOw0KICAgICAgcmV0dXJuOw0KICAgIH0NCg0KICAgIGF3YWl0IGxvYWRDaGF0TGlzdCgpOw0KICAgIGNvbnN0IHJlcXVlc3RlZFBsYXllcklkID0gbmV3IFVSTFNlYXJjaFBhcmFtcyh3aW5kb3cubG9jYXRpb24uc2VhcmNoKS5nZXQoIndpdGgiKTsNCiAgICBpZiAocmVxdWVzdGVkUGxheWVySWQpIHsNCiAgICAgIGF3YWl0IG9wZW5Db252ZXJzYXRpb24oYXdhaXQgZmluZFBsYXllcihyZXF1ZXN0ZWRQbGF5ZXJJZCkpOw0KICAgICAgcmV0dXJuOw0KICAgIH0NCg0KICAgIGNvbnN0IGZpcnN0Q2hhdCA9IGNoYXRMaXN0LnF1ZXJ5U2VsZWN0b3IoIi5wZW9wbGUtbGlzdC1pdGVtIik7DQogICAgaWYgKGZpcnN0Q2hhdCkgZmlyc3RDaGF0LmNsaWNrKCk7DQogIH0gY2F0Y2ggKGVycm9yKSB7DQogICAgY29uc29sZS5lcnJvcigi0J3QtSDRg9C00LDQu9C+0YHRjCDQt9Cw0LPRgNGD0LfQuNGC0Ywg0YfQsNGC0YsuIiwgZXJyb3IpOw0KICAgIGNoYXRMaXN0U3RhdHVzLnRleHRDb250ZW50ID0gZXJyb3IubWVzc2FnZSA9PT0gInBsYXllcl9ub3RfZm91bmQiDQogICAgICA/ICLQmNCz0YDQvtC6INC90LUg0L3QsNC50LTQtdC9LiDQn9GA0L7QstC10YDRjCDQtdCz0L4gSUQuIg0KICAgICAgOiBtZXNzYWdlRXJyb3IoZXJyb3IpOw0KICB9DQp9DQoNCmluaXRpYWxpemVDaGF0cygpOw0K
+const chatListStatus = document.querySelector("#chat-list-status");
+const chatList = document.querySelector("#chat-list");
+const chatEmpty = document.querySelector("#chat-empty");
+const chatActive = document.querySelector("#chat-active");
+const chatPeerName = document.querySelector("#chat-peer-name");
+const chatPeerId = document.querySelector("#chat-peer-id");
+const chatMessageStatus = document.querySelector("#chat-message-status");
+const chatMessages = document.querySelector("#chat-messages");
+const chatCompose = document.querySelector("#chat-compose");
+const chatMessageInput = document.querySelector("#chat-message-input");
+const chatSend = document.querySelector("#chat-send");
+const peopleSearchForm = document.querySelector("#people-search-form");
+const peopleSearchInput = document.querySelector("#people-search-input");
+const supabaseClient = window.supabase && window.SG_SUPABASE_CONFIG
+  ? window.supabase.createClient(
+    window.SG_SUPABASE_CONFIG.url,
+    window.SG_SUPABASE_CONFIG.publishableKey
+  )
+  : null;
+
+let activePlayer = null;
+let session = null;
+let allPeople = [];
+let unreadByPlayer = new Map();
+let requestCount = 0;
+
+function messageError(error) {
+  if (error.message === "recipient_private") {
+    return "Этот игрок принимает сообщения только от друзей. Сначала добавь его в друзья.";
+  }
+  if (error.message === "authentication_required") {
+    return "Войди в аккаунт, чтобы пользоваться чатами.";
+  }
+  return "Не удалось выполнить действие. Проверь подключение и настройки аккаунта.";
+}
+
+function showSignInRequired() {
+  chatList.replaceChildren();
+  chatListStatus.textContent = "";
+  const prompt = document.createElement("p");
+  prompt.className = "chat-sign-in";
+  prompt.append("Войди в аккаунт, чтобы читать и отправлять сообщения. ");
+  const link = document.createElement("a");
+  link.href = "profile.html";
+  link.textContent = "Открыть профиль";
+  prompt.append(link);
+  chatList.append(prompt);
+}
+
+function renderMessage(message) {
+  const item = document.createElement("article");
+  item.className = `chat-message${message.mine ? " is-mine" : ""}`;
+  const body = document.createElement("p");
+  body.textContent = message.body;
+  const time = document.createElement("time");
+  const date = new Date(message.created_at);
+  time.dateTime = date.toISOString();
+  time.textContent = new Intl.DateTimeFormat("ru-RU", {
+    hour: "2-digit",
+    minute: "2-digit"
+  }).format(date);
+  item.append(body, time);
+  return item;
+}
+
+async function loadMessages(player) {
+  chatMessageStatus.textContent = "Загружаю сообщения...";
+  chatMessages.replaceChildren();
+  const { data, error } = await supabaseClient.rpc("get_sg_game_messages", {
+    p_player_id: player.player_id
+  });
+  if (error) throw error;
+  if (!Array.isArray(data)) throw new Error("invalid_messages_response");
+  data.forEach(message => chatMessages.append(renderMessage(message)));
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+  chatMessageStatus.textContent = data.length ? "" : "Пока нет сообщений. Напиши первым.";
+}
+
+async function loadChatList() {
+  const [{ data: people, error: peopleError }, { data: chats, error: chatsError }, { data: summary, error: summaryError }] = await Promise.all([
+    supabaseClient.rpc("search_sg_game_players", { p_query: "" }),
+    supabaseClient.rpc("get_sg_game_chats"),
+    supabaseClient.rpc("get_sg_game_people_summary")
+  ]);
+  if (peopleError) throw peopleError;
+  if (chatsError) throw chatsError;
+  if (summaryError) throw summaryError;
+  if (!Array.isArray(people) || !Array.isArray(chats) || !summary) throw new Error("invalid_people_response");
+  allPeople = people;
+  requestCount = Number(summary.incoming_friend_requests) || 0;
+  unreadByPlayer = new Map();
+  chats.forEach(chat => unreadByPlayer.set(chat.player_id, Number(chat.unread_count) || 0));
+  updatePeopleBadge(Number(summary.incoming_friend_requests) + Number(summary.unread_messages));
+  chatList.replaceChildren();
+  renderPeopleGroups(allPeople, chats);
+}
+
+function filterPeople(query) {
+  const normalized = query.trim().toLocaleLowerCase("ru");
+  if (!normalized) {
+    renderPeopleGroups(allPeople, []);
+    return;
+  }
+  const matches = allPeople.filter(player =>
+    player.nickname.toLocaleLowerCase("ru").includes(normalized) ||
+    player.player_id.includes(normalized)
+  );
+  chatList.replaceChildren();
+  renderPeopleGroups(matches, []);
+  chatListStatus.textContent = matches.length
+    ? `Найдено: ${matches.length}`
+    : "Игроки не найдены.";
+}
+
+function avatarMarkup(player) {
+  const letter = Array.from(player.nickname)[0]?.toLocaleUpperCase("ru") || "?";
+  if (!player.avatar_path) return `<span class="people-avatar-letter">${letter}</span>`;
+  const url = supabaseClient.storage.from("sg-game-avatars").getPublicUrl(player.avatar_path).data.publicUrl;
+  return `<img src="${url}" alt="">`;
+}
+
+function updatePeopleBadge(count) {
+  document.querySelectorAll("#people-nav-badge").forEach(badge => {
+    badge.hidden = !count;
+    badge.textContent = String(count);
+  });
+}
+
+function renderPeopleGroups(people, chats) {
+  const chatById = new Map(chats.map(chat => [chat.player_id, chat]));
+  const friends = people.filter(player => player.friendship_status === "accepted");
+  const requests = people.filter(player => player.friendship_status === "received");
+  const others = people.filter(player => player.friendship_status !== "accepted");
+  const sortedFriends = [...friends].sort((a, b) => {
+    const aChat = chatById.get(a.player_id);
+    const bChat = chatById.get(b.player_id);
+    if (!aChat && bChat) return 1;
+    if (aChat && !bChat) return -1;
+    return (bChat?.last_message_at ? Date.parse(bChat.last_message_at) : 0) - (aChat?.last_message_at ? Date.parse(aChat.last_message_at) : 0);
+  });
+
+  const renderSection = (title, items, received = false) => {
+    if (!items.length) return;
+    const section = document.createElement("section");
+    section.className = "people-list-section";
+    const heading = document.createElement("h3");
+    heading.textContent = received ? `${title} (${items.length})` : title;
+    section.append(heading);
+    items.forEach(player => {
+      const chat = chatById.get(player.player_id);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = `people-list-item${activePlayer?.player_id === player.player_id ? " is-active" : ""}${received ? " is-request" : ""}`;
+      button.innerHTML = `
+        <span class="people-avatar">${avatarMarkup(player)}</span>
+        <span class="people-person">
+          <strong>${escapeHtml(player.nickname)}</strong>
+          <small>ID ${player.player_id}</small>
+          <span>${received ? "Отправил(а) заявку" : chat?.last_message || (player.friendship_status === "accepted" ? "Друг" : "Можно написать" )}</span>
+        </span>
+        ${chat?.last_message_at ? `<time>${new Intl.DateTimeFormat("ru-RU",{day:"numeric",month:"short"}).format(new Date(chat.last_message_at))}</time>` : ""}
+        ${unreadByPlayer.get(player.player_id) ? `<b class="people-unread-mark">${unreadByPlayer.get(player.player_id)}</b>` : ""}
+        ${received ? '<b class="people-request-mark">Заявка</b>' : ""}
+      `;
+      button.addEventListener("click", () => openConversation({...player, ...chat, player_id: player.player_id}).catch(error => {
+        chatMessageStatus.textContent = messageError(error);
+      }));
+      section.append(button);
+    });
+    chatList.append(section);
+  };
+
+  if (requests.length) renderSection("Заявки в друзья", requests, true);
+  if (sortedFriends.length) renderSection("Друзья", sortedFriends);
+  if (others.length) renderSection("Другие игроки", others.filter(player => player.friendship_status !== "received"));
+  chatListStatus.textContent = `${people.length} ${people.length === 1 ? "игрок" : "игроков"}`;
+}
+
+if (peopleSearchForm) {
+  peopleSearchForm.addEventListener("submit", event => event.preventDefault());
+  peopleSearchInput.addEventListener("input", () => filterPeople(peopleSearchInput.value));
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+}
+
+async function openConversation(player) {
+  if (activePlayer?.player_id !== player.player_id) chatMessageInput.value = "";
+  activePlayer = player;
+  chatEmpty.hidden = true;
+  chatActive.hidden = false;
+  chatPeerName.textContent = player.nickname;
+  chatPeerName.href = `profile.html?nickname=${encodeURIComponent(player.nickname)}`;
+  chatPeerId.textContent = `ID ${player.player_id}`;
+  const existingActions = document.querySelector("#chat-peer-actions");
+  if (existingActions) existingActions.remove();
+  if (player.friendship_status === "received") {
+    const actions = document.createElement("div");
+    actions.id = "chat-peer-actions";
+    actions.className = "chat-peer-actions";
+    const accept = document.createElement("button");
+    accept.type = "button";
+    accept.className = "account-button";
+    accept.textContent = "Принять заявку";
+    accept.addEventListener("click", async () => {
+      accept.disabled = true;
+      const { error } = await supabaseClient.rpc("respond_sg_game_friend", { p_player_id: player.player_id, p_accept: true });
+      if (!error) await loadChatList();
+      else chatMessageStatus.textContent = "Не удалось принять заявку.";
+    });
+    const decline = document.createElement("button");
+    decline.type = "button";
+    decline.className = "account-button account-signout";
+    decline.textContent = "Отклонить";
+    decline.addEventListener("click", async () => {
+      decline.disabled = true;
+      const { error } = await supabaseClient.rpc("respond_sg_game_friend", { p_player_id: player.player_id, p_accept: false });
+      if (!error) await loadChatList();
+      else chatMessageStatus.textContent = "Не удалось отклонить заявку.";
+    });
+    actions.append(accept, decline);
+    document.querySelector(".chat-header").append(actions);
+  }
+  await supabaseClient.rpc("mark_sg_game_messages_read", { p_player_id: player.player_id }).catch(() => {});
+  await loadChatList();
+  const canWrite = player.privacy_mode !== "private" || player.friendship_status === "accepted";
+  chatCompose.hidden = !canWrite;
+  chatMessageInput.disabled = !canWrite;
+  chatSend.disabled = !canWrite;
+  if (!canWrite) {
+    chatMessageStatus.textContent = "Этот игрок принимает сообщения только от друзей. Отправь заявку в друзья из его профиля.";
+  }
+  await loadMessages(player);
+  if (!canWrite) {
+    chatMessageStatus.textContent = "Этот игрок принимает сообщения только от друзей. Отправь заявку в друзья из его профиля.";
+  }
+  await loadChatList();
+}
+
+async function findPlayer(playerId) {
+  const { data, error } = await supabaseClient.rpc("search_sg_game_players", {
+    p_query: playerId
+  });
+  if (error) throw error;
+  if (!Array.isArray(data) || !data[0]) throw new Error("player_not_found");
+  return data[0];
+}
+
+chatCompose.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!activePlayer || !session) return;
+  const body = chatMessageInput.value.trim();
+  if (!body) return;
+  chatSend.disabled = true;
+  chatMessageStatus.textContent = "Отправляю...";
+  try {
+    const { error } = await supabaseClient.rpc("send_sg_game_message", {
+      p_player_id: activePlayer.player_id,
+      p_body: body
+    });
+    if (error) throw error;
+    chatMessageInput.value = "";
+    await loadMessages(activePlayer);
+    await loadChatList();
+  } catch (error) {
+    console.error("Не удалось отправить сообщение.", error);
+    chatMessageStatus.textContent = messageError(error);
+  } finally {
+    chatSend.disabled = false;
+  }
+});
+
+async function initializeChats() {
+  if (!supabaseClient) {
+    chatListStatus.textContent = "Сервис аккаунтов ещё не настроен.";
+    return;
+  }
+
+  try {
+    const { data, error } = await supabaseClient.auth.getSession();
+    if (error) throw error;
+    session = data.session;
+    if (!session) {
+      showSignInRequired();
+      chatEmpty.hidden = false;
+      return;
+    }
+
+    await loadChatList();
+    const requestedPlayerId = new URLSearchParams(window.location.search).get("with");
+    if (requestedPlayerId) {
+      await openConversation(await findPlayer(requestedPlayerId));
+      return;
+    }
+
+    const firstChat = chatList.querySelector(".people-list-item");
+    if (firstChat) firstChat.click();
+  } catch (error) {
+    console.error("Не удалось загрузить чаты.", error);
+    chatListStatus.textContent = error.message === "player_not_found"
+      ? "Игрок не найден. Проверь его ID."
+      : messageError(error);
+  }
+}
+
+initializeChats();

@@ -1,1 +1,217 @@
-YWx0ZXIgdGFibGUgcHVibGljLnNnX2dhbWVfZGlyZWN0X21lc3NhZ2VzDQogIGFkZCBjb2x1bW4gaWYgbm90IGV4aXN0cyByZWFkX2F0IHRpbWVzdGFtcHR6Ow0KDQp1cGRhdGUgcHVibGljLnNnX2dhbWVfcHJvZmlsZXMNCnNldCBwcml2YWN5X21vZGUgPSAncHJpdmF0ZSc7DQoNCmNyZWF0ZSBvciByZXBsYWNlIGZ1bmN0aW9uIHB1YmxpYy5nZXRfc2dfZ2FtZV9jaGF0cygpDQpyZXR1cm5zIGpzb25iDQpsYW5ndWFnZSBwbHBnc3FsDQpzdGFibGUNCnNlY3VyaXR5IGRlZmluZXINCnNldCBzZWFyY2hfcGF0aCA9IHB1YmxpYywgcGdfdGVtcA0KYXMgJCQNCmRlY2xhcmUNCiAgdl91c2VyX2lkIHV1aWQgOj0gYXV0aC51aWQoKTsNCiAgdl9jaGF0cyBqc29uYjsNCmJlZ2luDQogIGlmIHZfdXNlcl9pZCBpcyBudWxsIHRoZW4NCiAgICByYWlzZSBleGNlcHRpb24gdXNpbmcgZXJyY29kZSA9ICdQMDAwMScsIG1lc3NhZ2UgPSAnYXV0aGVudGljYXRpb25fcmVxdWlyZWQnOw0KICBlbmQgaWY7DQoNCiAgd2l0aCBjb252ZXJzYXRpb25zIGFzICgNCiAgICBzZWxlY3QNCiAgICAgIGNhc2Ugd2hlbiBtLnNlbmRlcl9pZCA9IHZfdXNlcl9pZCB0aGVuIG0ucmVjaXBpZW50X2lkIGVsc2UgbS5zZW5kZXJfaWQgZW5kIGFzIHBlZXJfaWQsDQogICAgICBtLmJvZHksDQogICAgICBtLmNyZWF0ZWRfYXQsDQogICAgICBtLmlkDQogICAgZnJvbSBwdWJsaWMuc2dfZ2FtZV9kaXJlY3RfbWVzc2FnZXMgbQ0KICAgIHdoZXJlIG0uc2VuZGVyX2lkID0gdl91c2VyX2lkIG9yIG0ucmVjaXBpZW50X2lkID0gdl91c2VyX2lkDQogICksDQogIGxhdGVzdCBhcyAoDQogICAgc2VsZWN0IGRpc3RpbmN0IG9uIChwZWVyX2lkKSBwZWVyX2lkLCBib2R5LCBjcmVhdGVkX2F0DQogICAgZnJvbSBjb252ZXJzYXRpb25zDQogICAgb3JkZXIgYnkgcGVlcl9pZCwgY3JlYXRlZF9hdCBkZXNjLCBpZCBkZXNjDQogICkNCiAgc2VsZWN0IGNvYWxlc2NlKGpzb25iX2FnZygNCiAgICBqc29uYl9idWlsZF9vYmplY3QoDQogICAgICAncGxheWVyX2lkJywgcC5wbGF5ZXJfaWQsDQogICAgICAnbmlja25hbWUnLCBwLm5pY2tuYW1lLA0KICAgICAgJ2F2YXRhcl9wYXRoJywgY2FzZQ0KICAgICAgICB3aGVuIHAuYXZhdGFyX21vZGVyYXRpb25fc3RhdHVzID0gJ2FwcHJvdmVkJyB0aGVuIHAuYXZhdGFyX3BhdGgNCiAgICAgICAgZWxzZSBudWxsDQogICAgICBlbmQsDQogICAgICAncHJpdmFjeV9tb2RlJywgcC5wcml2YWN5X21vZGUsDQogICAgICAnZnJpZW5kc2hpcF9zdGF0dXMnLCBjYXNlDQogICAgICAgIHdoZW4gZXhpc3RzICgNCiAgICAgICAgICBzZWxlY3QgMQ0KICAgICAgICAgIGZyb20gcHVibGljLnNnX2dhbWVfZnJpZW5kc2hpcHMgZg0KICAgICAgICAgIHdoZXJlIGYuc3RhdHVzID0gJ2FjY2VwdGVkJw0KICAgICAgICAgICAgYW5kICgNCiAgICAgICAgICAgICAgKGYucmVxdWVzdGVyX2lkID0gdl91c2VyX2lkIGFuZCBmLmFkZHJlc3NlZV9pZCA9IHAuaWQpDQogICAgICAgICAgICAgIG9yIChmLnJlcXVlc3Rlcl9pZCA9IHAuaWQgYW5kIGYuYWRkcmVzc2VlX2lkID0gdl91c2VyX2lkKQ0KICAgICAgICAgICAgKQ0KICAgICAgICApIHRoZW4gJ2FjY2VwdGVkJw0KICAgICAgICBlbHNlICdub25lJw0KICAgICAgZW5kLA0KICAgICAgJ2xhc3RfbWVzc2FnZScsIGxhdGVzdC5ib2R5LA0KICAgICAgJ2xhc3RfbWVzc2FnZV9hdCcsIGxhdGVzdC5jcmVhdGVkX2F0LA0KICAgICAgJ3VucmVhZF9jb3VudCcsICgNCiAgICAgICAgc2VsZWN0IGNvdW50KCopDQogICAgICAgIGZyb20gcHVibGljLnNnX2dhbWVfZGlyZWN0X21lc3NhZ2VzIHVucmVhZA0KICAgICAgICB3aGVyZSB1bnJlYWQuc2VuZGVyX2lkID0gcC5pZA0KICAgICAgICAgIGFuZCB1bnJlYWQucmVjaXBpZW50X2lkID0gdl91c2VyX2lkDQogICAgICAgICAgYW5kIHVucmVhZC5yZWFkX2F0IGlzIG51bGwNCiAgICAgICkNCiAgICApDQogICAgb3JkZXIgYnkgbGF0ZXN0LmNyZWF0ZWRfYXQgZGVzYw0KICApLCAnW10nOjpqc29uYikNCiAgaW50byB2X2NoYXRzDQogIGZyb20gbGF0ZXN0DQogIGpvaW4gcHVibGljLnNnX2dhbWVfcHJvZmlsZXMgcCBvbiBwLmlkID0gbGF0ZXN0LnBlZXJfaWQ7DQoNCiAgcmV0dXJuIHZfY2hhdHM7DQplbmQ7DQokJDsNCg0KcmV2b2tlIGFsbCBvbiBmdW5jdGlvbiBwdWJsaWMuZ2V0X3NnX2dhbWVfY2hhdHMoKSBmcm9tIHB1YmxpYywgYW5vbjsNCmdyYW50IGV4ZWN1dGUgb24gZnVuY3Rpb24gcHVibGljLmdldF9zZ19nYW1lX2NoYXRzKCkgdG8gYXV0aGVudGljYXRlZDsNCg0KY3JlYXRlIG9yIHJlcGxhY2UgZnVuY3Rpb24gcHVibGljLnNlYXJjaF9zZ19nYW1lX3BsYXllcnMocF9xdWVyeSB0ZXh0KQ0KcmV0dXJucyB0YWJsZSAoDQogIHBsYXllcl9pZCB0ZXh0LA0KICBuaWNrbmFtZSB0ZXh0LA0KICBhdmF0YXJfcGF0aCB0ZXh0LA0KICBjcmVhdG9yX3ZlcmlmaWVkIGJvb2xlYW4sDQogIHByaXZhY3lfbW9kZSB0ZXh0LA0KICBmcmllbmRzaGlwX3N0YXR1cyB0ZXh0DQopDQpsYW5ndWFnZSBzcWwNCnN0YWJsZQ0Kc2VjdXJpdHkgZGVmaW5lcg0Kc2V0IHNlYXJjaF9wYXRoID0gcHVibGljLCBwZ190ZW1wDQphcyAkJA0KICBzZWxlY3QNCiAgICBwLnBsYXllcl9pZCwNCiAgICBwLm5pY2tuYW1lLA0KICAgIGNhc2UNCiAgICAgIHdoZW4gcC5hdmF0YXJfbW9kZXJhdGlvbl9zdGF0dXMgPSAnYXBwcm92ZWQnIHRoZW4gcC5hdmF0YXJfcGF0aA0KICAgICAgZWxzZSBudWxsDQogICAgZW5kLA0KICAgIHAuY3JlYXRvcl92ZXJpZmllZCwNCiAgICBwLnByaXZhY3lfbW9kZSwNCiAgICBjYXNlDQogICAgICB3aGVuIGF1dGgudWlkKCkgaXMgbnVsbCB0aGVuIG51bGwNCiAgICAgIHdoZW4gZXhpc3RzICgNCiAgICAgICAgc2VsZWN0IDENCiAgICAgICAgZnJvbSBwdWJsaWMuc2dfZ2FtZV9mcmllbmRzaGlwcyBmDQogICAgICAgIHdoZXJlIGYuc3RhdHVzID0gJ2FjY2VwdGVkJw0KICAgICAgICAgIGFuZCAoDQogICAgICAgICAgICAoZi5yZXF1ZXN0ZXJfaWQgPSBhdXRoLnVpZCgpIGFuZCBmLmFkZHJlc3NlZV9pZCA9IHAuaWQpDQogICAgICAgICAgICBvciAoZi5yZXF1ZXN0ZXJfaWQgPSBwLmlkIGFuZCBmLmFkZHJlc3NlZV9pZCA9IGF1dGgudWlkKCkpDQogICAgICAgICAgKQ0KICAgICAgKSB0aGVuICdhY2NlcHRlZCcNCiAgICAgIHdoZW4gZXhpc3RzICgNCiAgICAgICAgc2VsZWN0IDENCiAgICAgICAgZnJvbSBwdWJsaWMuc2dfZ2FtZV9mcmllbmRzaGlwcyBmDQogICAgICAgIHdoZXJlIGYucmVxdWVzdGVyX2lkID0gYXV0aC51aWQoKQ0KICAgICAgICAgIGFuZCBmLmFkZHJlc3NlZV9pZCA9IHAuaWQNCiAgICAgICAgICBhbmQgZi5zdGF0dXMgPSAncGVuZGluZycNCiAgICAgICkgdGhlbiAnc2VudCcNCiAgICAgIHdoZW4gZXhpc3RzICgNCiAgICAgICAgc2VsZWN0IDENCiAgICAgICAgZnJvbSBwdWJsaWMuc2dfZ2FtZV9mcmllbmRzaGlwcyBmDQogICAgICAgIHdoZXJlIGYucmVxdWVzdGVyX2lkID0gcC5pZA0KICAgICAgICAgIGFuZCBmLmFkZHJlc3NlZV9pZCA9IGF1dGgudWlkKCkNCiAgICAgICAgICBhbmQgZi5zdGF0dXMgPSAncGVuZGluZycNCiAgICAgICkgdGhlbiAncmVjZWl2ZWQnDQogICAgICBlbHNlICdub25lJw0KICAgIGVuZA0KICBmcm9tIHB1YmxpYy5zZ19nYW1lX3Byb2ZpbGVzIHANCiAgd2hlcmUgcC5pZCBpcyBkaXN0aW5jdCBmcm9tIGF1dGgudWlkKCkNCiAgICBhbmQgKA0KICAgICAgYnRyaW0oY29hbGVzY2UocF9xdWVyeSwgJycpKSA9ICcnDQogICAgICBvciBwLnBsYXllcl9pZCA9IGJ0cmltKHBfcXVlcnkpDQogICAgICBvciBzdHJwb3MobG93ZXIocC5uaWNrbmFtZSksIGxvd2VyKGJ0cmltKHBfcXVlcnkpKSkgPiAwDQogICAgKQ0KICBvcmRlciBieQ0KICAgIGNhc2UNCiAgICAgIHdoZW4gYnRyaW0oY29hbGVzY2UocF9xdWVyeSwgJycpKSA8PiAnJw0KICAgICAgIGFuZCBwLnBsYXllcl9pZCA9IGJ0cmltKHBfcXVlcnkpIHRoZW4gMA0KICAgICAgZWxzZSAxDQogICAgZW5kLA0KICAgIHAubmlja25hbWUNCiAgbGltaXQgMTAwOw0KJCQ7DQoNCnJldm9rZSBhbGwgb24gZnVuY3Rpb24gcHVibGljLnNlYXJjaF9zZ19nYW1lX3BsYXllcnModGV4dCkgZnJvbSBwdWJsaWM7DQpncmFudCBleGVjdXRlIG9uIGZ1bmN0aW9uIHB1YmxpYy5zZWFyY2hfc2dfZ2FtZV9wbGF5ZXJzKHRleHQpIHRvIGFub24sIGF1dGhlbnRpY2F0ZWQ7DQoNCmNyZWF0ZSBvciByZXBsYWNlIGZ1bmN0aW9uIHB1YmxpYy5nZXRfc2dfZ2FtZV9wZW9wbGVfc3VtbWFyeSgpDQpyZXR1cm5zIGpzb25iDQpsYW5ndWFnZSBwbHBnc3FsDQpzdGFibGUNCnNlY3VyaXR5IGRlZmluZXINCnNldCBzZWFyY2hfcGF0aCA9IHB1YmxpYywgcGdfdGVtcA0KYXMgJCQNCmRlY2xhcmUNCiAgdl91c2VyX2lkIHV1aWQgOj0gYXV0aC51aWQoKTsNCmJlZ2luDQogIGlmIHZfdXNlcl9pZCBpcyBudWxsIHRoZW4NCiAgICByYWlzZSBleGNlcHRpb24gdXNpbmcgZXJyY29kZSA9ICdQMDAwMScsIG1lc3NhZ2UgPSAnYXV0aGVudGljYXRpb25fcmVxdWlyZWQnOw0KICBlbmQgaWY7DQoNCiAgcmV0dXJuIGpzb25iX2J1aWxkX29iamVjdCgNCiAgICAnaW5jb21pbmdfZnJpZW5kX3JlcXVlc3RzJywgKA0KICAgICAgc2VsZWN0IGNvdW50KCopDQogICAgICBmcm9tIHB1YmxpYy5zZ19nYW1lX2ZyaWVuZHNoaXBzIGYNCiAgICAgIHdoZXJlIGYuYWRkcmVzc2VlX2lkID0gdl91c2VyX2lkDQogICAgICAgIGFuZCBmLnN0YXR1cyA9ICdwZW5kaW5nJw0KICAgICksDQogICAgJ3VucmVhZF9tZXNzYWdlcycsICgNCiAgICAgIHNlbGVjdCBjb3VudCgqKQ0KICAgICAgZnJvbSBwdWJsaWMuc2dfZ2FtZV9kaXJlY3RfbWVzc2FnZXMgbQ0KICAgICAgd2hlcmUgbS5yZWNpcGllbnRfaWQgPSB2X3VzZXJfaWQNCiAgICAgICAgYW5kIG0ucmVhZF9hdCBpcyBudWxsDQogICAgKQ0KICApOw0KZW5kOw0KJCQ7DQoNCnJldm9rZSBhbGwgb24gZnVuY3Rpb24gcHVibGljLmdldF9zZ19nYW1lX3Blb3BsZV9zdW1tYXJ5KCkgZnJvbSBwdWJsaWMsIGFub247DQpncmFudCBleGVjdXRlIG9uIGZ1bmN0aW9uIHB1YmxpYy5nZXRfc2dfZ2FtZV9wZW9wbGVfc3VtbWFyeSgpIHRvIGF1dGhlbnRpY2F0ZWQ7DQoNCmNyZWF0ZSBvciByZXBsYWNlIGZ1bmN0aW9uIHB1YmxpYy5tYXJrX3NnX2dhbWVfbWVzc2FnZXNfcmVhZChwX3BsYXllcl9pZCB0ZXh0KQ0KcmV0dXJucyBqc29uYg0KbGFuZ3VhZ2UgcGxwZ3NxbA0Kc2VjdXJpdHkgZGVmaW5lcg0Kc2V0IHNlYXJjaF9wYXRoID0gcHVibGljLCBwZ190ZW1wDQphcyAkJA0KZGVjbGFyZQ0KICB2X3VzZXJfaWQgdXVpZCA6PSBhdXRoLnVpZCgpOw0KICB2X3BlZXJfaWQgdXVpZDsNCmJlZ2luDQogIGlmIHZfdXNlcl9pZCBpcyBudWxsIHRoZW4NCiAgICByYWlzZSBleGNlcHRpb24gdXNpbmcgZXJyY29kZSA9ICdQMDAwMScsIG1lc3NhZ2UgPSAnYXV0aGVudGljYXRpb25fcmVxdWlyZWQnOw0KICBlbmQgaWY7DQoNCiAgc2VsZWN0IGlkIGludG8gdl9wZWVyX2lkDQogIGZyb20gcHVibGljLnNnX2dhbWVfcHJvZmlsZXMNCiAgd2hlcmUgcGxheWVyX2lkID0gYnRyaW0ocF9wbGF5ZXJfaWQpOw0KDQogIGlmIHZfcGVlcl9pZCBpcyBudWxsIHRoZW4NCiAgICByYWlzZSBleGNlcHRpb24gdXNpbmcgZXJyY29kZSA9ICdQMDAwMScsIG1lc3NhZ2UgPSAncGxheWVyX25vdF9mb3VuZCc7DQogIGVuZCBpZjsNCg0KICB1cGRhdGUgcHVibGljLnNnX2dhbWVfZGlyZWN0X21lc3NhZ2VzDQogIHNldCByZWFkX2F0ID0gbm93KCkNCiAgd2hlcmUgc2VuZGVyX2lkID0gdl9wZWVyX2lkDQogICAgYW5kIHJlY2lwaWVudF9pZCA9IHZfdXNlcl9pZA0KICAgIGFuZCByZWFkX2F0IGlzIG51bGw7DQoNCiAgcmV0dXJuIGpzb25iX2J1aWxkX29iamVjdCgnbWFya2VkJywgZm91bmQpOw0KZW5kOw0KJCQ7DQoNCnJldm9rZSBhbGwgb24gZnVuY3Rpb24gcHVibGljLm1hcmtfc2dfZ2FtZV9tZXNzYWdlc19yZWFkKHRleHQpIGZyb20gcHVibGljLCBhbm9uOw0KZ3JhbnQgZXhlY3V0ZSBvbiBmdW5jdGlvbiBwdWJsaWMubWFya19zZ19nYW1lX21lc3NhZ2VzX3JlYWQodGV4dCkgdG8gYXV0aGVudGljYXRlZDsNCg==
+alter table public.sg_game_direct_messages
+  add column if not exists read_at timestamptz;
+
+update public.sg_game_profiles
+set privacy_mode = 'private';
+
+create or replace function public.get_sg_game_chats()
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_user_id uuid := auth.uid();
+  v_chats jsonb;
+begin
+  if v_user_id is null then
+    raise exception using errcode = 'P0001', message = 'authentication_required';
+  end if;
+
+  with conversations as (
+    select
+      case when m.sender_id = v_user_id then m.recipient_id else m.sender_id end as peer_id,
+      m.body,
+      m.created_at,
+      m.id
+    from public.sg_game_direct_messages m
+    where m.sender_id = v_user_id or m.recipient_id = v_user_id
+  ),
+  latest as (
+    select distinct on (peer_id) peer_id, body, created_at
+    from conversations
+    order by peer_id, created_at desc, id desc
+  )
+  select coalesce(jsonb_agg(
+    jsonb_build_object(
+      'player_id', p.player_id,
+      'nickname', p.nickname,
+      'avatar_path', case
+        when p.avatar_moderation_status = 'approved' then p.avatar_path
+        else null
+      end,
+      'privacy_mode', p.privacy_mode,
+      'friendship_status', case
+        when exists (
+          select 1
+          from public.sg_game_friendships f
+          where f.status = 'accepted'
+            and (
+              (f.requester_id = v_user_id and f.addressee_id = p.id)
+              or (f.requester_id = p.id and f.addressee_id = v_user_id)
+            )
+        ) then 'accepted'
+        else 'none'
+      end,
+      'last_message', latest.body,
+      'last_message_at', latest.created_at,
+      'unread_count', (
+        select count(*)
+        from public.sg_game_direct_messages unread
+        where unread.sender_id = p.id
+          and unread.recipient_id = v_user_id
+          and unread.read_at is null
+      )
+    )
+    order by latest.created_at desc
+  ), '[]'::jsonb)
+  into v_chats
+  from latest
+  join public.sg_game_profiles p on p.id = latest.peer_id;
+
+  return v_chats;
+end;
+$$;
+
+revoke all on function public.get_sg_game_chats() from public, anon;
+grant execute on function public.get_sg_game_chats() to authenticated;
+
+create or replace function public.search_sg_game_players(p_query text)
+returns table (
+  player_id text,
+  nickname text,
+  avatar_path text,
+  creator_verified boolean,
+  privacy_mode text,
+  friendship_status text
+)
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  select
+    p.player_id,
+    p.nickname,
+    case
+      when p.avatar_moderation_status = 'approved' then p.avatar_path
+      else null
+    end,
+    p.creator_verified,
+    p.privacy_mode,
+    case
+      when auth.uid() is null then null
+      when exists (
+        select 1
+        from public.sg_game_friendships f
+        where f.status = 'accepted'
+          and (
+            (f.requester_id = auth.uid() and f.addressee_id = p.id)
+            or (f.requester_id = p.id and f.addressee_id = auth.uid())
+          )
+      ) then 'accepted'
+      when exists (
+        select 1
+        from public.sg_game_friendships f
+        where f.requester_id = auth.uid()
+          and f.addressee_id = p.id
+          and f.status = 'pending'
+      ) then 'sent'
+      when exists (
+        select 1
+        from public.sg_game_friendships f
+        where f.requester_id = p.id
+          and f.addressee_id = auth.uid()
+          and f.status = 'pending'
+      ) then 'received'
+      else 'none'
+    end
+  from public.sg_game_profiles p
+  where p.id is distinct from auth.uid()
+    and (
+      btrim(coalesce(p_query, '')) = ''
+      or p.player_id = btrim(p_query)
+      or strpos(lower(p.nickname), lower(btrim(p_query))) > 0
+    )
+  order by
+    case
+      when btrim(coalesce(p_query, '')) <> ''
+       and p.player_id = btrim(p_query) then 0
+      else 1
+    end,
+    p.nickname
+  limit 100;
+$$;
+
+revoke all on function public.search_sg_game_players(text) from public;
+grant execute on function public.search_sg_game_players(text) to anon, authenticated;
+
+create or replace function public.get_sg_game_people_summary()
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_user_id uuid := auth.uid();
+begin
+  if v_user_id is null then
+    raise exception using errcode = 'P0001', message = 'authentication_required';
+  end if;
+
+  return jsonb_build_object(
+    'incoming_friend_requests', (
+      select count(*)
+      from public.sg_game_friendships f
+      where f.addressee_id = v_user_id
+        and f.status = 'pending'
+    ),
+    'unread_messages', (
+      select count(*)
+      from public.sg_game_direct_messages m
+      where m.recipient_id = v_user_id
+        and m.read_at is null
+    )
+  );
+end;
+$$;
+
+revoke all on function public.get_sg_game_people_summary() from public, anon;
+grant execute on function public.get_sg_game_people_summary() to authenticated;
+
+create or replace function public.mark_sg_game_messages_read(p_player_id text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_user_id uuid := auth.uid();
+  v_peer_id uuid;
+begin
+  if v_user_id is null then
+    raise exception using errcode = 'P0001', message = 'authentication_required';
+  end if;
+
+  select id into v_peer_id
+  from public.sg_game_profiles
+  where player_id = btrim(p_player_id);
+
+  if v_peer_id is null then
+    raise exception using errcode = 'P0001', message = 'player_not_found';
+  end if;
+
+  update public.sg_game_direct_messages
+  set read_at = now()
+  where sender_id = v_peer_id
+    and recipient_id = v_user_id
+    and read_at is null;
+
+  return jsonb_build_object('marked', found);
+end;
+$$;
+
+revoke all on function public.mark_sg_game_messages_read(text) from public, anon;
+grant execute on function public.mark_sg_game_messages_read(text) to authenticated;
