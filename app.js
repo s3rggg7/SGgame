@@ -85,7 +85,9 @@ if (grid) {
     grid.innerHTML = visible.length ? visible.map((game, index) => `
       <a class="game-card reveal" href="game.html?id=${game.id}" style="transition-delay:${index * 70}ms">
         <div class="game-cover">
-          <img class="${game.coverMode === "contain" ? "contain" : ""}" src="${game.cover}" alt="${game.title}" loading="lazy">
+          ${game.cover
+            ? `<img class="${game.coverMode === "contain" ? "contain" : ""}" src="${game.cover}" alt="${game.title}" loading="lazy">`
+            : `<div class="game-cover-placeholder"><span>${game.genre}</span><small>Без обложки</small></div>`}
         </div>
         <div class="game-info">
           <div>

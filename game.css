@@ -34,8 +34,8 @@
   box-shadow: 0 12px 30px rgba(0, 0, 0, .3);
 }
 .store-media-backdrop { position: absolute; inset: -10%; width: 120%; height: 120%; object-fit: cover; filter: blur(26px) brightness(.32) saturate(.65); }
-.store-media-art { position: relative; z-index: 1; width: 100%; height: 100%; display: block; object-fit: contain; }
-.store-media-art.contain { background: transparent; }
+.store-media-art { position: relative; z-index: 1; width: 100%; height: 100%; display: block; object-fit: cover; }
+.store-media-art.contain { object-fit: cover; }
 .store-sidebar { padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(145deg, rgba(255,255,255,.035), transparent 60%), var(--surface); color: var(--text); }
 .store-short { margin: 0 0 14px; color: #d3d5d9; font-size: 13px; line-height: 1.7; }
 .store-facts { margin: 0; }

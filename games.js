@@ -3,14 +3,13 @@ const GAMES = [
     id: "sbk-training",
     title: "SBK Training",
     genre: "Arcade",
-    cover: "assets/sbk-training-mark.svg",
-    coverMode: "contain",
+    cover: "assets/sbk-training-logo.jpg",
     downloadUrl: "downloads/sbk-training.apk",
     downloadSize: "59,2 МБ",
     collectibleCards: [
-      { rarity: "common", name: "Первая тренировка", description: "Первая тренировка начинается с простых бросков и большого желания победить.", cover: "assets/sbk-training-first-practice-clean.svg", coverMode: "contain" },
-      { rarity: "rare", name: "Точный бросок", description: "Точный бросок может изменить ход матча — главное, попасть в корзину.", cover: "assets/sbk-training-accurate-shot-clean.svg", coverMode: "contain" },
-      { rarity: "legendary", name: "Звезда СБК", description: "Звезда СБК ведёт команду к победе и не промахивается в решающий момент.", cover: "assets/sbk-training-star-clean.svg", coverMode: "contain" }
+      { rarity: "common", name: "Первая тренировка", description: "Первая тренировка начинается с простых бросков и большого желания победить.", cover: "assets/sbk-training-first-practice.webp" },
+      { rarity: "rare", name: "Точный бросок", description: "Точный бросок может изменить ход матча — главное, попасть в корзину.", cover: "assets/sbk-training-accurate-shot.webp" },
+      { rarity: "legendary", name: "Звезда СБК", description: "Звезда СБК ведёт команду к победе и не промахивается в решающий момент.", cover: "assets/sbk-training-star.webp" }
     ],
     screenshots: [],
     short: "Тренируй меткость, выбирай любимого игрока СБК и становись настоящим снайпером.",
@@ -44,37 +43,55 @@ const GAMES = [
     ]
   },
   {
-    id: "korven-lask",
-    title: "Korven lask",
-    genre: "Action",
+    id: "strike-and-shatter",
+    title: "Strike and Shatter",
+    genre: "Arcade",
     cover: "assets/strike-and-shatter-cover.png",
     collectibleCards: [
       {
         rarity: "common",
-        name: "Выживание",
-        description: "Останься живым среди врагов и открой путь дальше.",
+        name: "Первая кровь",
+        description: "Первая победа в ночном городе.",
         cover: "assets/strike-and-shatter-first-blood.png"
       },
       {
         rarity: "rare",
-        name: "Истребление",
-        description: "Разберись с противниками и очисти очередную комнату.",
+        name: "Серия убийств",
+        description: "Несколько побед подряд.",
         cover: "assets/strike-and-shatter-kill-streak.png"
       },
       {
         rarity: "legendary",
-        name: "Киллер",
-        description: "Легендарное мастерство киллера на его опасной миссии.",
+        name: "Геноцид",
+        description: "Легендарное достижение в Strike and Shatter.",
         cover: "assets/strike-and-shatter-genocide.png"
       }
     ],
     screenshots: [],
-    short: "Жесткая экшен-игра, где киллер очищает офисные комнаты от опасных противников.",
-    description: "Korven lask — игра про киллера, которому нужно очистить офис от врагов. Доступно более 10 видов предметов и оружия, разные противники и игровые механики, открывающиеся комнаты и более 5 концовок.",
+    short: "Бесконечная пиксельная аркада о бандите и его встречах в ночном городе.",
+    description: "Strike and Shatter — мрачная бесконечная пиксельная аркада о бандите, который бродит по ночному городу с бутылкой. Встречи с прохожими становятся выбором: можно пощадить человека и пройти мимо. У поступков героя есть последствия. Игра готовится к выходу.",
+    features: [
+      "Бесконечный ночной город в ретро-пиксельном стиле",
+      "Бандит, прохожие и выбор игрока",
+      "Возможность пощадить и пройти мимо"
+    ]
+  },
+  {
+    id: "korven-lask",
+    title: "Korven Lask",
+    genre: "Action",
+    collectibleCards: [
+      { rarity: "common", name: "Выживание", description: "Останься в живых, чтобы пробиться через офис и открыть новые комнаты." },
+      { rarity: "rare", name: "Истребление", description: "Очисти офис от врагов, используя оружие и окружение." },
+      { rarity: "legendary", name: "Киллер", description: "Стань легендарным киллером и открой одну из нескольких концовок." }
+    ],
+    screenshots: [],
+    short: "Экшен про киллера, который пробирается через офис, полный противников.",
+    description: "Ты играешь за киллера и должен очистить офис от людей. Ищи более 10 предметов и видов оружия, сражайся с разными противниками, осваивай игровые механики и открывай новые комнаты. В игре больше пяти концовок.",
     features: [
       "Более 10 предметов и видов оружия",
       "Разные противники и игровые механики",
-      "Новые комнаты и секретные зоны",
+      "Открывай новые комнаты",
       "Более 5 концовок"
     ]
   },
@@ -83,7 +100,7 @@ const GAMES = [
     title: "SBK-2K26",
     genre: "Arcade",
     cover: "assets/sbk-2k26-icon.jpeg",
-    coverMode: "contain",
+    coverMode: "cover",
     collectibleCards: [
       { rarity: "common", name: "Настойчивость", description: "Настойчивость помогает снова и снова отрабатывать бросок до идеального результата.", cover: "assets/sbk-2k26-persistence.jpeg" },
       { rarity: "rare", name: "Усердие", description: "Усердие превращает ежедневные тренировки в уверенную игру.", cover: "assets/sbk-2k26-diligence.jpeg" },

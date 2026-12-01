@@ -28,6 +28,14 @@ const profilePrivacy = document.querySelector("#profile-privacy");
 const profilePrivacyMode = document.querySelector("#profile-privacy-mode");
 const profilePrivacyStatus = document.querySelector("#profile-privacy-status");
 const profileSocialActions = document.querySelector("#profile-social-actions");
+const profileBioView = document.querySelector("#profile-bio-view");
+const profileBioForm = document.querySelector("#profile-bio-form");
+const profileBioInput = document.querySelector("#profile-bio-input");
+const profileBioStatus = document.querySelector("#profile-bio-status");
+const profileConsole = document.querySelector("#profile-console");
+const profileConsoleForm = document.querySelector("#profile-console-form");
+const profileConsoleInput = document.querySelector("#profile-console-input");
+const profileConsoleStatus = document.querySelector("#profile-console-status");
 const accountDialog = document.querySelector("#account-dialog");
 const deleteAccountDialog = document.querySelector("#delete-account-dialog");
 const deleteAccountForm = document.querySelector("#delete-account-form");
@@ -52,6 +60,7 @@ const profileCards = GAMES.flatMap(game => (game.collectibleCards ?? []).map(car
   coverMode: card.coverMode ?? game.coverMode ?? "cover"
 })));
 let session = null;
+let profileLoadSequence = 0;
 let currentAvatarPath = null;
 const avatarBucket = "sg-game-avatars";
 const maxAvatarSize = 2 * 1024 * 1024;
@@ -78,6 +87,7 @@ function setPublicProfileMode(enabled) {
   if (stats) stats.hidden = !enabled;
   if (cards) cards.hidden = !enabled;
   if (profilePasswordStatus) profilePasswordStatus.hidden = enabled;
+  if (profileBioForm) profileBioForm.hidden = enabled;
   if (profilePrivacy) profilePrivacy.hidden = enabled;
   if (profileCoinsStat) profileCoinsStat.hidden = enabled;
 
@@ -121,6 +131,9 @@ async function loadPublicProfile(nickname) {
     }
 
     profileNickname.replaceChildren(document.createTextNode(data.nickname));
+    const bio = typeof data.bio === "string" ? data.bio : "";
+    profileBioView.textContent = bio;
+    profileBioView.hidden = !bio;
     profilePlayerId.textContent = data.player_id;
     if (data.creator_verified === true) {
       const creatorBadge = document.createElement("span");
@@ -193,7 +206,9 @@ function renderOwnedCards(cards) {
   profileCardGrid.innerHTML = ownedCards.map(card => `
     <article class="collectible-card collected rarity-${card.rarity}">
       <span class="collectible-art">
-        <img class="${card.coverMode === "contain" ? "contain" : ""}" src="${card.cover}" alt="${card.name}" loading="lazy">
+        ${card.cover
+          ? `<img class="${card.coverMode === "contain" ? "contain" : ""}" src="${card.cover}" alt="${card.name}" loading="lazy">`
+          : `<span class="card-art-placeholder"><small>${rarityNames[card.rarity] ?? "Карточка"}</small><strong>${card.name}</strong></span>`}
       </span>
       <span class="collectible-info">
         <span class="collectible-text">
@@ -233,7 +248,9 @@ async function prepareAvatar(file) {
 }
 
 async function loadProfile(nextSession) {
+  const requestId = ++profileLoadSequence;
   session = nextSession;
+  profileConsole.hidden = true;
   if (!nextSession) {
     profileContent.hidden = true;
     profileGate.hidden = false;
@@ -253,11 +270,11 @@ async function loadProfile(nextSession) {
   try {
     const { data, error } = await supabaseClient
       .from("sg_game_profiles")
-      .select("nickname,player_id,privacy_mode,coins,cards,avatar_path,creator_verified,avatar_moderation_status")
+      .select("nickname,player_id,privacy_mode,coins,cards,avatar_path,creator_verified,avatar_moderation_status,bio")
       .eq("id", nextSession.user.id)
       .single();
     if (error) throw error;
-    if (session?.user.id !== nextSession.user.id) return;
+    if (requestId !== profileLoadSequence || session?.user.id !== nextSession.user.id) return;
 
     if (
       typeof data.nickname !== "string" ||
@@ -277,6 +294,9 @@ async function loadProfile(nextSession) {
     }
 
     profileNickname.replaceChildren(document.createTextNode(data.nickname));
+    profileBioInput.value = typeof data.bio === "string" ? data.bio : "";
+    profileBioView.textContent = profileBioInput.value;
+    profileBioView.hidden = true;
     profilePlayerId.textContent = data.player_id;
     profilePrivacyMode.value = data.privacy_mode;
     profileCoinsStat.hidden = false;
@@ -310,40 +330,17 @@ async function loadProfile(nextSession) {
     profileAvatarChoose.textContent = currentAvatarPath ? "Изменить аватар" : "Добавить аватар";
     profileAvatarRemove.hidden = !currentAvatarPath;
     if (currentAvatarPath) {
+      profileAvatarStatus.textContent = "";
       try {
-        const avatarCache = window.SGAvatarCache;
-        const cachedAvatar = avatarCache?.read(nextSession.user.id);
-        let signedUrl = cachedAvatar?.avatarPath === currentAvatarPath
-          ? cachedAvatar.signedUrl
-          : null;
-        if (!signedUrl) {
-          const { data: avatarData, error: avatarError } = await supabaseClient
-            .storage.from(avatarBucket)
-            .createSignedUrl(currentAvatarPath, 3600);
-          if (avatarError) throw avatarError;
-          signedUrl = avatarData.signedUrl;
-        }
-        if (session?.user.id !== nextSession.user.id) return;
-        profileAvatarImage.src = signedUrl;
-        try {
-          await profileAvatarImage.decode();
-        } catch (error) {
-          if (!cachedAvatar || cachedAvatar.avatarPath !== currentAvatarPath) throw error;
-          avatarCache.clear(nextSession.user.id);
-          const { data: avatarData, error: avatarError } = await supabaseClient
-            .storage.from(avatarBucket)
-            .createSignedUrl(currentAvatarPath, 3600);
-          if (avatarError) throw avatarError;
-          profileAvatarImage.src = avatarData.signedUrl;
-          await profileAvatarImage.decode();
-          avatarCache?.write(nextSession.user.id, data.nickname, currentAvatarPath, avatarData.signedUrl);
-        }
-        if (session?.user.id !== nextSession.user.id) return;
+        const publicUrl = supabaseClient.storage
+          .from(avatarBucket)
+          .getPublicUrl(currentAvatarPath).data.publicUrl;
+        if (requestId !== profileLoadSequence || session?.user.id !== nextSession.user.id) return;
+        profileAvatarImage.src = `${publicUrl}?v=${Date.now()}`;
+        await profileAvatarImage.decode();
+        if (requestId !== profileLoadSequence || session?.user.id !== nextSession.user.id) return;
         profileAvatarImage.hidden = false;
         profileAvatarLetter.hidden = true;
-        if (!cachedAvatar || cachedAvatar.avatarPath !== currentAvatarPath) {
-          avatarCache?.write(nextSession.user.id, data.nickname, currentAvatarPath, signedUrl);
-        }
       } catch (avatarError) {
         console.error("Не удалось загрузить аватар профиля.", avatarError);
         profileAvatarLetter.hidden = false;
@@ -353,17 +350,85 @@ async function loadProfile(nextSession) {
       window.SGAvatarCache?.clear(nextSession.user.id);
     }
     renderOwnedCards(data.cards);
+    await loadCreatorConsole();
+    if (requestId !== profileLoadSequence) return;
     profileStatus.textContent = "";
     profileSignout.disabled = false;
     if (accountDialog.open) accountDialog.close();
     return true;
   } catch (error) {
+    if (requestId !== profileLoadSequence) return false;
     console.error("Не удалось загрузить профиль.", error);
     profileStatus.textContent = "Не удалось загрузить профиль. Проверь подключение и выполни миграции базы аккаунтов.";
     profileSignout.disabled = false;
     return false;
   }
 }
+
+async function loadCreatorConsole() {
+  profileConsole.hidden = true;
+  try {
+    const { data, error } = await supabaseClient.rpc("is_sg_game_admin");
+    if (error) throw error;
+    profileConsole.hidden = data !== true;
+  } catch (error) {
+    console.error("Не удалось проверить доступ к консоли.", error);
+    profileConsoleStatus.textContent = "Не удалось проверить доступ к консоли.";
+  }
+}
+
+profileBioForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  const bio = profileBioInput.value.trim();
+  const wordCount = bio ? bio.split(/\s+/u).length : 0;
+  if (wordCount > 20) {
+    profileBioStatus.textContent = "Описание должно содержать не больше 20 слов.";
+    return;
+  }
+  profileBioForm.querySelector("button[type=submit]").disabled = true;
+  profileBioStatus.textContent = "Сохраняю...";
+  try {
+    const { data, error } = await supabaseClient.rpc("set_sg_game_profile_bio", { p_bio: bio });
+    if (error) throw error;
+    profileBioInput.value = data.bio;
+    profileBioView.textContent = data.bio;
+    profileBioView.hidden = true;
+    profileBioStatus.textContent = "Описание сохранено.";
+  } catch (error) {
+    console.error("Не удалось сохранить описание профиля.", error);
+    profileBioStatus.textContent = "Не удалось сохранить описание. Проверь подключение и миграции.";
+  } finally {
+    profileBioForm.querySelector("button[type=submit]").disabled = false;
+  }
+});
+
+profileConsoleForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (profileConsole.hidden) return;
+  const command = profileConsoleInput.value.trim();
+  if (/^\/ban\s+everyone$/i.test(command) && !window.confirm("Заблокировать всех игроков? Их аккаунты сохранятся, но вход будет запрещён.")) {
+    return;
+  }
+  profileConsoleForm.querySelector("button[type=submit]").disabled = true;
+  profileConsoleStatus.textContent = "Выполняю команду...";
+  try {
+    const { data, error } = await supabaseClient.rpc("run_sg_game_console_command", {
+      p_command: command
+    });
+    if (error) throw error;
+    profileConsoleStatus.textContent = `Готово. Затронуто аккаунтов: ${data.affected}.`;
+    profileConsoleInput.value = "";
+  } catch (error) {
+    console.error("Не удалось выполнить команду консоли.", error);
+    profileConsoleStatus.textContent = error.message === "invalid_console_command"
+      ? "Неизвестная команда. Проверь формат."
+      : error.message === "player_not_found"
+        ? "Игрок с таким ID не найден."
+        : "Команду выполнить не удалось.";
+  } finally {
+    profileConsoleForm.querySelector("button[type=submit]").disabled = false;
+  }
+});
 
 function makeActionButton(label, action, callback) {
   const button = document.createElement("button");

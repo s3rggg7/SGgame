@@ -13,27 +13,6 @@ if (headerAccount && window.supabase && window.SG_SUPABASE_CONFIG) {
   let activeNickname = "";
 
   const avatarCache = window.SGAvatarCache = {
-    read(userId) {
-      try {
-        const cached = JSON.parse(sessionStorage.getItem(`sg-game-avatar:${userId}`) || "null");
-        return cached?.expiresAt > Date.now() ? cached : null;
-      } catch (error) {
-        console.error("Не удалось прочитать кэш аватара.", error);
-        return null;
-      }
-    },
-    write(userId, nickname, avatarPath, signedUrl) {
-      try {
-        sessionStorage.setItem(`sg-game-avatar:${userId}`, JSON.stringify({
-          nickname,
-          avatarPath,
-          signedUrl,
-          expiresAt: Date.now() + 55 * 60 * 1000
-        }));
-      } catch (error) {
-        console.error("Не удалось сохранить кэш аватара.", error);
-      }
-    },
     clear(userId) {
       try {
         sessionStorage.removeItem(`sg-game-avatar:${userId}`);
@@ -62,8 +41,8 @@ if (headerAccount && window.supabase && window.SG_SUPABASE_CONFIG) {
     headerAccount.setAttribute("aria-label", nickname ? `Профиль ${nickname}` : "Открыть профиль");
   }
 
-  async function displayAvatar(signedUrl, requestId) {
-    image.src = signedUrl;
+  async function displayAvatar(avatarUrl, requestId) {
+    image.src = avatarUrl;
     await image.decode();
     if (requestId !== latestRequest) return;
     image.hidden = false;
@@ -78,31 +57,12 @@ if (headerAccount && window.supabase && window.SG_SUPABASE_CONFIG) {
     if (!session) return;
 
     const userId = session.user.id;
-    let cached = avatarCache.read(userId);
-    if (cached?.avatarPath === `${userId}/avatar` && typeof cached.signedUrl === "string") {
-      showAvatarLoading(cached.nickname);
-      try {
-        await displayAvatar(cached.signedUrl, requestId);
-      } catch {
-        const cachedNickname = cached.nickname;
-        avatarCache.clear(userId);
-        cached = null;
-        showFallback(cachedNickname);
-      }
-    }
-
     try {
-      const [profileResult, avatarResult] = await Promise.all([
-        supabaseClient
-          .from("sg_game_profiles")
-          .select("nickname,avatar_path")
-          .eq("id", userId)
-          .single(),
-        supabaseClient.storage
-          .from("sg-game-avatars")
-          .createSignedUrl(`${userId}/avatar`, 3600)
-      ]);
-      const { data: profile, error } = profileResult;
+      const { data: profile, error } = await supabaseClient
+        .from("sg_game_profiles")
+        .select("nickname,avatar_path")
+        .eq("id", userId)
+        .single();
       if (error) throw error;
       if (requestId !== latestRequest) return;
       if (typeof profile.nickname !== "string" || !profile.nickname) {
@@ -116,17 +76,11 @@ if (headerAccount && window.supabase && window.SG_SUPABASE_CONFIG) {
         return;
       }
 
-      if (cached?.avatarPath === avatarPath && cached.expiresAt > Date.now()) {
-        headerAccount.setAttribute("aria-label", `Профиль ${profile.nickname}`);
-        avatarCache.write(userId, profile.nickname, avatarPath, cached.signedUrl);
-        return;
-      }
-
-      if (avatarResult.error) throw avatarResult.error;
-      if (requestId !== latestRequest) return;
       showAvatarLoading(profile.nickname);
-      await displayAvatar(avatarResult.data.signedUrl, requestId);
-      avatarCache.write(userId, profile.nickname, avatarPath, avatarResult.data.signedUrl);
+      const publicUrl = supabaseClient.storage
+        .from("sg-game-avatars")
+        .getPublicUrl(avatarPath).data.publicUrl;
+      await displayAvatar(`${publicUrl}?v=${Date.now()}`, requestId);
     } catch (error) {
       if (requestId !== latestRequest) return;
       console.error("Не удалось загрузить аватар аккаунта в шапке сайта.", error);
@@ -158,7 +112,9 @@ if (headerAccount && window.supabase && window.SG_SUPABASE_CONFIG) {
     }
     const { data, error } = await supabaseClient.rpc("get_sg_game_people_summary");
     if (error || !data) return;
-    const count = (Number(data.incoming_friend_requests) || 0) + (Number(data.unread_messages) || 0);
+    const count = (Number(data.incoming_friend_requests) || 0)
+      + (Number(data.unread_messages) || 0)
+      + (Number(data.unread_system_messages) || 0);
     badges.forEach(badge => {
       badge.hidden = count <= 0;
       badge.textContent = String(count);

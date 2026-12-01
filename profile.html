@@ -65,6 +65,7 @@
           <h2 id="profile-nickname"></h2>
           <p class="profile-player-id">ID <strong id="profile-player-id">----</strong></p>
           <p class="profile-subtitle">Ник можно менять, если новый свободен.</p>
+          <p class="profile-bio-view" id="profile-bio-view" hidden></p>
           <div class="profile-avatar-actions">
             <input id="profile-avatar-input" type="file" accept="image/png,image/jpeg,image/webp" hidden>
             <button class="account-button" id="profile-avatar-choose" type="button">Добавить аватар</button>
@@ -80,6 +81,30 @@
         </div>
       </div>
       <p class="profile-password-status" id="profile-password-status" aria-live="polite"></p>
+
+      <form class="profile-bio-form" id="profile-bio-form">
+        <label class="account-field" for="profile-bio-input">
+          <span>О себе</span>
+          <textarea id="profile-bio-input" maxlength="280" rows="3" placeholder="Напиши пару слов о себе"></textarea>
+          <small>До 20 слов.</small>
+        </label>
+        <button class="account-button" type="submit">Сохранить описание</button>
+        <p class="profile-bio-status" id="profile-bio-status" aria-live="polite"></p>
+      </form>
+
+      <section class="profile-console" id="profile-console" hidden>
+        <p class="eyebrow">Инструменты создателя</p>
+        <h2>Консоль</h2>
+        <p>/money ID число · /ban ID · /unban ID · /say ID сообщение. Вместо ID можно указать everyone. Бан блокирует вход, не удаляя данные.</p>
+        <form id="profile-console-form">
+          <label class="account-field" for="profile-console-input">
+            <span>Команда</span>
+            <input id="profile-console-input" type="text" maxlength="3200" autocomplete="off" spellcheck="false" required>
+          </label>
+          <button class="account-button" type="submit">Выполнить</button>
+        </form>
+        <p class="profile-console-status" id="profile-console-status" aria-live="polite"></p>
+      </section>
 
       <section class="profile-privacy" id="profile-privacy">
         <div>

@@ -46,6 +46,9 @@ if (collectionGrid && openChestButton) {
       coverMode: cardData.coverMode ?? "cover"
     };
   }));
+  const cardArtworkMarkup = (card, alt = "") => card.cover
+    ? `<img class="${card.coverMode === "contain" ? "contain" : ""}" src="${card.cover}" alt="${alt}" loading="lazy">`
+    : `<div class="card-art-placeholder"><small>${card.rarity.name}</small><strong>${card.name}</strong></div>`;
   const today = new Date();
   const todayKey = today.toISOString().slice(0, 10);
   let collection = { coins: 0, cards: {}, lastChest: null };
@@ -215,7 +218,7 @@ if (collectionGrid && openChestButton) {
         return `
           <button class="collectible-card rarity-${card.rarity.id} ${count > 0 ? "collected" : "locked"}" type="button" data-card-id="${card.id}" aria-label="Подробнее: ${card.name}, ${card.rarity.name}">
             <span class="collectible-art">
-              <img class="${card.coverMode === "contain" ? "contain" : ""}" src="${card.cover}" alt="${count > 0 ? `${card.rarity.name} карточка: ${card.name}` : "Неоткрытая карточка"}" loading="lazy">
+              ${cardArtworkMarkup(card, count > 0 ? `${card.rarity.name} карточка: ${card.name}` : "Неоткрытая карточка")}
               ${count > 0 ? "" : '<span class="collectible-lock" aria-hidden="true">?</span>'}
             </span>
             <span class="collectible-info">
@@ -283,7 +286,7 @@ if (collectionGrid && openChestButton) {
       cardDialogContent.innerHTML = `
         <div class="card-detail rarity-${card.rarity.id}">
           <div class="card-detail-art">
-            <img class="${card.coverMode === "contain" ? "contain" : ""}" src="${card.cover}" alt="${card.name}">
+            ${cardArtworkMarkup(card, card.name)}
           </div>
           <div class="card-detail-copy">
             <span class="rarity-tag">${card.rarity.name}</span>
@@ -401,7 +404,7 @@ if (collectionGrid && openChestButton) {
         const note = count > 1 ? `Дубликат! Теперь в коллекции ×${count}.` : "Карточка добавлена в коллекцию.";
         if (animateCard) {
           renderFlippingReward(
-            `<img class="${card.coverMode === "contain" ? "contain" : ""}" src="${card.cover}" alt="">
+            `${cardArtworkMarkup(card)}
              <span class="rarity-tag">${card.rarity.name}</span>`,
             "<p>Выпала карточка...</p><h3>Что же внутри?</h3><p>Она дрожит и скоро откроется.</p>",
             `
@@ -419,7 +422,7 @@ if (collectionGrid && openChestButton) {
         chestResult.innerHTML = `
           <div class="reward-reveal rarity-${card.rarity.id}">
             <div class="reward-art rarity-${card.rarity.id}">
-              <img class="${card.coverMode === "contain" ? "contain" : ""}" src="${card.cover}" alt="">
+              ${cardArtworkMarkup(card)}
             </div>
             <div>
               <p>Ты нашёл карточку</p>

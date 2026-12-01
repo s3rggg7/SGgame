@@ -47,7 +47,9 @@ if (!game) {
         return `
           <article class="game-collectible rarity-${card.rarity} ${count > 0 ? "is-collected" : "is-locked"}">
             <div class="game-collectible-art">
-              <img src="${card.cover}" alt="${card.name}" loading="lazy">
+              ${card.cover
+                ? `<img src="${card.cover}" alt="${card.name}" loading="lazy">`
+                : `<span class="card-art-placeholder"><small>${rarityName}</small><strong>${card.name}</strong></span>`}
               ${count > 0 ? "" : '<span class="game-collectible-lock" aria-label="Ещё не открыта">?</span>'}
             </div>
             <div class="game-collectible-info">
@@ -67,8 +69,10 @@ if (!game) {
       <div class="store-layout">
         <div class="store-main-column">
           <div class="store-media" aria-label="Обложка игры ${game.title}">
-            <img class="store-media-backdrop" src="${game.cover}" alt="" aria-hidden="true">
-            <img class="store-media-art${game.coverMode === "contain" ? " contain" : ""}" src="${game.cover}" alt="Обложка игры ${game.title}">
+            ${game.cover ? `
+              <img class="store-media-backdrop" src="${game.cover}" alt="" aria-hidden="true">
+              <img class="store-media-art${game.coverMode === "contain" ? " contain" : ""}" src="${game.cover}" alt="Обложка игры ${game.title}">
+            ` : `<div class="store-media-placeholder"><span>SG Games · Action</span><strong>${game.title}</strong><small>Обложка скоро появится</small></div>`}
           </div>
           <section class="store-overview">
             <h2 class="section-title">Об этой игре</h2>

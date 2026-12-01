@@ -21,8 +21,9 @@ const supabaseClient = window.supabase && window.SG_SUPABASE_CONFIG
 let activePlayer = null;
 let session = null;
 let allPeople = [];
+let currentChats = [];
 let unreadByPlayer = new Map();
-let requestCount = 0;
+let systemUnreadCount = 0;
 
 function messageError(error) {
   if (error.message === "recipient_private") {
@@ -49,7 +50,7 @@ function showSignInRequired() {
 
 function renderMessage(message) {
   const item = document.createElement("article");
-  item.className = `chat-message${message.mine ? " is-mine" : ""}`;
+  item.className = `chat-message${message.mine ? " is-mine" : ""}${message.is_system ? " is-system" : ""}`;
   const body = document.createElement("p");
   body.textContent = message.body;
   const time = document.createElement("time");
@@ -87,10 +88,11 @@ async function loadChatList() {
   if (summaryError) throw summaryError;
   if (!Array.isArray(people) || !Array.isArray(chats) || !summary) throw new Error("invalid_people_response");
   allPeople = people;
-  requestCount = Number(summary.incoming_friend_requests) || 0;
+  currentChats = chats;
+  systemUnreadCount = Number(summary.unread_system_messages) || 0;
   unreadByPlayer = new Map();
   chats.forEach(chat => unreadByPlayer.set(chat.player_id, Number(chat.unread_count) || 0));
-  updatePeopleBadge(Number(summary.incoming_friend_requests) + Number(summary.unread_messages));
+  updatePeopleBadge(Number(summary.incoming_friend_requests) + Number(summary.unread_messages) + systemUnreadCount);
   chatList.replaceChildren();
   renderPeopleGroups(allPeople, chats);
 }
@@ -98,7 +100,7 @@ async function loadChatList() {
 function filterPeople(query) {
   const normalized = query.trim().toLocaleLowerCase("ru");
   if (!normalized) {
-    renderPeopleGroups(allPeople, []);
+    renderPeopleGroups(allPeople, currentChats);
     return;
   }
   const matches = allPeople.filter(player =>
@@ -112,11 +114,17 @@ function filterPeople(query) {
     : "Игроки не найдены.";
 }
 
-function avatarMarkup(player) {
+function createAvatar(player) {
   const letter = Array.from(player.nickname)[0]?.toLocaleUpperCase("ru") || "?";
-  if (!player.avatar_path) return `<span class="people-avatar-letter">${letter}</span>`;
-  const url = supabaseClient.storage.from("sg-game-avatars").getPublicUrl(player.avatar_path).data.publicUrl;
-  return `<img src="${url}" alt="">`;
+  const fallback = document.createElement("span");
+  fallback.className = "people-avatar-letter";
+  fallback.textContent = letter;
+  if (!player.avatar_path) return fallback;
+  const image = document.createElement("img");
+  image.alt = "";
+  image.src = `${supabaseClient.storage.from("sg-game-avatars").getPublicUrl(player.avatar_path).data.publicUrl}?v=${Date.now()}`;
+  image.addEventListener("error", () => image.replaceWith(fallback), { once: true });
+  return image;
 }
 
 function updatePeopleBadge(count) {
@@ -127,7 +135,8 @@ function updatePeopleBadge(count) {
 }
 
 function renderPeopleGroups(people, chats) {
-  const chatById = new Map(chats.map(chat => [chat.player_id, chat]));
+  const systemChat = chats.find(chat => chat.is_system);
+  const chatById = new Map(chats.filter(chat => !chat.is_system).map(chat => [chat.player_id, chat]));
   const friends = people.filter(player => player.friendship_status === "accepted");
   const requests = people.filter(player => player.friendship_status === "received");
   const others = people.filter(player => player.friendship_status !== "accepted");
@@ -151,17 +160,39 @@ function renderPeopleGroups(people, chats) {
       const button = document.createElement("button");
       button.type = "button";
       button.className = `people-list-item${activePlayer?.player_id === player.player_id ? " is-active" : ""}${received ? " is-request" : ""}`;
-      button.innerHTML = `
-        <span class="people-avatar">${avatarMarkup(player)}</span>
-        <span class="people-person">
-          <strong>${escapeHtml(player.nickname)}</strong>
-          <small>ID ${player.player_id}</small>
-          <span>${received ? "Отправил(а) заявку" : chat?.last_message || (player.friendship_status === "accepted" ? "Друг" : "Можно написать" )}</span>
-        </span>
-        ${chat?.last_message_at ? `<time>${new Intl.DateTimeFormat("ru-RU",{day:"numeric",month:"short"}).format(new Date(chat.last_message_at))}</time>` : ""}
-        ${unreadByPlayer.get(player.player_id) ? `<b class="people-unread-mark">${unreadByPlayer.get(player.player_id)}</b>` : ""}
-        ${received ? '<b class="people-request-mark">Заявка</b>' : ""}
-      `;
+      const avatar = document.createElement("span");
+      avatar.className = "people-avatar";
+      avatar.append(createAvatar(player));
+      const identity = document.createElement("span");
+      identity.className = "people-person";
+      const name = document.createElement("strong");
+      name.textContent = player.nickname;
+      const id = document.createElement("small");
+      id.textContent = `ID ${player.player_id}`;
+      const preview = document.createElement("span");
+      preview.textContent = received
+        ? "Отправил(а) заявку"
+        : chat?.last_message || (player.friendship_status === "accepted" ? "Друг" : "Можно написать");
+      identity.append(name, id, preview);
+      button.append(avatar, identity);
+      if (chat?.last_message_at) {
+        const time = document.createElement("time");
+        time.textContent = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "short" }).format(new Date(chat.last_message_at));
+        button.append(time);
+      }
+      const unreadCount = unreadByPlayer.get(player.player_id);
+      if (unreadCount) {
+        const unread = document.createElement("b");
+        unread.className = "people-unread-mark";
+        unread.textContent = String(unreadCount);
+        button.append(unread);
+      }
+      if (received) {
+        const requestMark = document.createElement("b");
+        requestMark.className = "people-request-mark";
+        requestMark.textContent = "Заявка";
+        button.append(requestMark);
+      }
       button.addEventListener("click", () => openConversation({...player, ...chat, player_id: player.player_id}).catch(error => {
         chatMessageStatus.textContent = messageError(error);
       }));
@@ -170,8 +201,40 @@ function renderPeopleGroups(people, chats) {
     chatList.append(section);
   };
 
-  if (requests.length) renderSection("Заявки в друзья", requests, true);
+  if (systemChat && peopleSearchInput.value.trim() === "") {
+    const systemSection = document.createElement("section");
+    systemSection.className = "people-list-section";
+    const systemHeading = document.createElement("h3");
+    systemHeading.textContent = "Уведомления";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `people-list-item is-system${activePlayer?.player_id === "SYSTEM" ? " is-active" : ""}`;
+    const avatar = document.createElement("span");
+    avatar.className = "people-avatar people-system-avatar";
+    avatar.textContent = "SG";
+    const person = document.createElement("span");
+    person.className = "people-person";
+    const name = document.createElement("strong");
+    name.textContent = "SG Games";
+    const preview = document.createElement("span");
+    preview.textContent = systemChat.last_message || "Сообщения от сайта";
+    person.append(name, preview);
+    button.append(avatar, person);
+    if (systemUnreadCount) {
+      const unread = document.createElement("b");
+      unread.className = "people-unread-mark";
+      unread.textContent = String(systemUnreadCount);
+      button.append(unread);
+    }
+    button.addEventListener("click", () => openConversation(systemChat).catch(error => {
+      chatMessageStatus.textContent = messageError(error);
+    }));
+    systemSection.append(systemHeading, button);
+    chatList.append(systemSection);
+  }
+
   if (sortedFriends.length) renderSection("Друзья", sortedFriends);
+  if (requests.length) renderSection("Заявки в друзья", requests, true);
   if (others.length) renderSection("Другие игроки", others.filter(player => player.friendship_status !== "received"));
   chatListStatus.textContent = `${people.length} ${people.length === 1 ? "игрок" : "игроков"}`;
 }
@@ -181,18 +244,19 @@ if (peopleSearchForm) {
   peopleSearchInput.addEventListener("input", () => filterPeople(peopleSearchInput.value));
 }
 
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
-}
-
 async function openConversation(player) {
   if (activePlayer?.player_id !== player.player_id) chatMessageInput.value = "";
   activePlayer = player;
   chatEmpty.hidden = true;
   chatActive.hidden = false;
   chatPeerName.textContent = player.nickname;
-  chatPeerName.href = `profile.html?nickname=${encodeURIComponent(player.nickname)}`;
-  chatPeerId.textContent = `ID ${player.player_id}`;
+  if (player.is_system || player.player_id === "SYSTEM") {
+    chatPeerName.removeAttribute("href");
+    chatPeerId.textContent = "Сообщения от сайта";
+  } else {
+    chatPeerName.href = `profile.html?nickname=${encodeURIComponent(player.nickname)}`;
+    chatPeerId.textContent = `ID ${player.player_id}`;
+  }
   const existingActions = document.querySelector("#chat-peer-actions");
   if (existingActions) existingActions.remove();
   if (player.friendship_status === "received") {
@@ -222,18 +286,23 @@ async function openConversation(player) {
     actions.append(accept, decline);
     document.querySelector(".chat-header").append(actions);
   }
-  await supabaseClient.rpc("mark_sg_game_messages_read", { p_player_id: player.player_id }).catch(() => {});
+  const { error: readError } = await supabaseClient.rpc("mark_sg_game_messages_read", { p_player_id: player.player_id });
+  if (readError) throw readError;
   await loadChatList();
-  const canWrite = player.privacy_mode !== "private" || player.friendship_status === "accepted";
+  const canWrite = player.player_id !== "SYSTEM" && (player.privacy_mode !== "private" || player.friendship_status === "accepted");
   chatCompose.hidden = !canWrite;
   chatMessageInput.disabled = !canWrite;
   chatSend.disabled = !canWrite;
   if (!canWrite) {
-    chatMessageStatus.textContent = "Этот игрок принимает сообщения только от друзей. Отправь заявку в друзья из его профиля.";
+    chatMessageStatus.textContent = player.player_id === "SYSTEM"
+      ? "Это уведомления от сайта. На них нельзя ответить."
+      : "Этот игрок принимает сообщения только от друзей. Отправь заявку в друзья из его профиля.";
   }
   await loadMessages(player);
   if (!canWrite) {
-    chatMessageStatus.textContent = "Этот игрок принимает сообщения только от друзей. Отправь заявку в друзья из его профиля.";
+    chatMessageStatus.textContent = player.player_id === "SYSTEM"
+      ? "Это уведомления от сайта. На них нельзя ответить."
+      : "Этот игрок принимает сообщения только от друзей. Отправь заявку в друзья из его профиля.";
   }
   await loadChatList();
 }

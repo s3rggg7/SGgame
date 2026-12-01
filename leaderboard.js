@@ -29,8 +29,22 @@ function playerAvatar(player, sizeClass = "") {
   const url = avatarUrl(player);
   return `
     <span class="leaderboard-avatar ${sizeClass}" aria-hidden="true">
-      ${url ? `<img src="${url}" alt="">` : `<span>${letter}</span>`}
+      ${url ? `<img src="${url}" data-letter="${escapeHtml(letter)}" alt="">` : `<span>${letter}</span>`}
     </span>`;
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+}
+
+function bindAvatarFallbacks(container) {
+  container.querySelectorAll(".leaderboard-avatar img").forEach(image => {
+    image.addEventListener("error", () => {
+      const letter = document.createElement("span");
+      letter.textContent = image.dataset.letter || "?";
+      image.replaceWith(letter);
+    }, { once: true });
+  });
 }
 
 function playerProfileLink(player, content) {
@@ -57,6 +71,7 @@ function renderPodium(top) {
         <strong>${player.card_count} <small>карточек</small></strong>
       </article>`;
   }).join("");
+  bindAvatarFallbacks(podiumGrid);
 }
 
 function renderList(top) {
@@ -70,6 +85,7 @@ function renderList(top) {
       <strong class="leaderboard-card-count">${player.card_count}<small>карточек</small></strong>
     </article>
   `).join("");
+  bindAvatarFallbacks(leaderboardList);
 }
 
 async function loadLeaderboard() {

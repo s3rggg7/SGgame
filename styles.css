@@ -260,7 +260,7 @@ button { font: inherit; }
   object-fit: cover;
   transition: transform .7s cubic-bezier(.2,.7,.2,1);
 }
-.game-cover img.contain { object-fit: contain; background: #ff6800; }
+.game-cover img.contain { object-fit: cover; }
 .game-card:hover .game-cover img { transform: scale(1.025); }
 .game-info {
   min-height: 108px;
@@ -568,7 +568,7 @@ button { font: inherit; }
 .coin-card-amount { font-size: 18px; font-weight: 900; }
 .coin-card-label { color: #f0c77e; font-size: 8px; letter-spacing: .18em; }
 .reward-card-front img { width: 100%; height: 100%; display: block; object-fit: cover; }
-.reward-card-front img.contain { object-fit: contain; background: #ff6800; }
+.reward-card-front img.contain { object-fit: cover; }
 .reward-card-front .rarity-tag { position: absolute; left: 5px; bottom: 5px; margin: 0; padding: 2px 5px; background: rgba(15, 16, 18, .8); font-size: 8px; }
 .reward-card-copy { min-width: 0; }
 .reward-card-copy.is-revealing { animation: reward-copy-reveal .75s cubic-bezier(.2,.7,.2,1) both; }
@@ -584,7 +584,7 @@ button { font: inherit; }
 }
 .reward-art { width: 72px; height: 96px; flex: 0 0 auto; overflow: hidden; border: 2px solid #aeb4bd; border-radius: 9px; background: #282b31; }
 .reward-art img { width: 100%; height: 100%; display: block; object-fit: cover; }
-.reward-art img.contain { object-fit: contain; background: #ff6800; }
+.reward-art img.contain { object-fit: cover; }
 .reward-art.rarity-rare { border-color: #64b7ff; box-shadow: 0 0 18px rgba(72, 163, 255, .35); }
 .reward-art.rarity-legendary { border-color: #ffd05e; box-shadow: 0 0 20px rgba(255, 190, 58, .48); }
 .reward-note { margin-top: 6px !important; color: #fff0d2 !important; }
@@ -654,7 +654,7 @@ button { font: inherit; }
 .collectible-card.rarity-legendary.collected { box-shadow: 0 8px 28px rgba(255, 190, 58, .2); }
 .collectible-art { height: 190px; display: block; overflow: hidden; background: #25282d; position: relative; }
 .collectible-art img { width: 100%; height: 100%; display: block; object-fit: cover; }
-.collectible-art img.contain { object-fit: contain; background: #ff6800; }
+.collectible-art img.contain { object-fit: cover; }
 .collectible-card.locked .collectible-art img { filter: grayscale(1); opacity: .24; }
 .collectible-lock {
   position: absolute;
@@ -872,7 +872,7 @@ button { font: inherit; }
 .card-detail { display: grid; grid-template-columns: minmax(220px, .9fr) 1.1fr; min-height: 390px; }
 .card-detail-art { min-height: 390px; overflow: hidden; background: #25282d; }
 .card-detail-art img { width: 100%; height: 100%; display: block; object-fit: cover; }
-.card-detail-art img.contain { object-fit: contain; background: #ff6800; }
+.card-detail-art img.contain { object-fit: cover; }
 .card-detail-copy { align-self: center; padding: 42px 36px; }
 .card-detail-copy h2 { margin: 12px 0 6px; font-size: clamp(26px, 4vw, 38px); line-height: 1.1; }
 .card-detail-game { margin: 0; color: var(--muted); font-size: 14px; }
@@ -1128,6 +1128,7 @@ footer {
 .avatar { letter-spacing: -.06em; }
 .account-field input,
 .account-field select,
+.account-field textarea,
 .player-search-form input,
 .chat-compose textarea {
   border: 1px solid var(--line);
@@ -1137,6 +1138,7 @@ footer {
   font: inherit;
 }
 .account-field select { min-height: 46px; padding: 0 12px; }
+.account-field textarea { padding: 12px; resize: vertical; }
 .account-field select:focus,
 .player-search-form input:focus,
 .chat-compose textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(143,230,212,.1); }
@@ -1291,6 +1293,41 @@ footer {
 .people-request-mark { position: absolute; right: 9px; bottom: 9px; min-width: 48px; height: 20px; padding: 0 7px; }
 .chat-peer-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
 .chat-peer-actions .account-button { min-height: 34px; padding: 0 11px; font-size: 11px; }
+.profile-bio-view { max-width: 720px; margin: 8px 0; color: var(--muted); line-height: 1.65; white-space: pre-wrap; }
+.profile-bio-form,
+.profile-console { margin: 28px 0; padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.025); }
+.profile-bio-form textarea { width: 100%; min-height: 90px; resize: vertical; }
+.profile-console h2 { margin: 4px 0 8px; }
+.profile-console > p { color: var(--muted); }
+.profile-console form { display: flex; align-items: end; gap: 12px; }
+.profile-console form .account-field { flex: 1; }
+.profile-console-status { min-height: 1.4em; }
+.people-system-avatar { display: grid; place-items: center; font-weight: 900; color: var(--accent); background: rgba(143,230,212,.12); }
+.chat-peer-name:not([href]) { color: var(--text); cursor: default; }
+.chat-message.is-system { margin-inline: auto; border-color: rgba(143,230,212,.24); }
+.card-art-placeholder,
+.game-cover-placeholder,
+.store-media-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 35%, rgba(240,199,126,.19), transparent 40%), linear-gradient(145deg,#242a35,#11151d);
+  color: var(--text);
+  text-align: center;
+}
+.card-art-placeholder small,
+.game-cover-placeholder span,
+.store-media-placeholder span,
+.store-media-placeholder small { color: var(--accent); font-size: 11px; text-transform: uppercase; letter-spacing: .12em; }
+.card-art-placeholder strong,
+.game-cover-placeholder strong,
+.store-media-placeholder strong { font-size: clamp(18px,3vw,30px); line-height: 1.15; }
+.store-media-placeholder { min-height: 100%; }
 
 @media (max-width: 780px) {
   .chats-page { padding: 42px 14px 60px; }
