@@ -32,7 +32,27 @@ function messageError(error) {
   if (error.message === "authentication_required") {
     return "Войди в аккаунт, чтобы пользоваться чатами.";
   }
+  if (error.code === "PGRST202" || error.code === "42883") {
+    return "Функции чатов не найдены в базе данных. Проверь применение последних миграций Supabase.";
+  }
+  if (error.code === "42P01") {
+    return "Таблицы чатов не найдены в базе данных. Проверь применение последних миграций Supabase.";
+  }
   return "Не удалось выполнить действие. Проверь подключение и настройки аккаунта.";
+}
+
+async function callChatRpc(functionName, parameters = {}) {
+  const { data, error } = await supabaseClient.rpc(functionName, parameters);
+  if (error) {
+    console.error(`Supabase RPC ${functionName} failed.`, {
+      code: error.code,
+      message: error.message,
+      details: error.details,
+      hint: error.hint
+    });
+    throw error;
+  }
+  return data;
 }
 
 function showSignInRequired() {
@@ -67,10 +87,9 @@ function renderMessage(message) {
 async function loadMessages(player) {
   chatMessageStatus.textContent = "Загружаю сообщения...";
   chatMessages.replaceChildren();
-  const { data, error } = await supabaseClient.rpc("get_sg_game_messages", {
+  const data = await callChatRpc("get_sg_game_messages", {
     p_player_id: player.player_id
   });
-  if (error) throw error;
   if (!Array.isArray(data)) throw new Error("invalid_messages_response");
   data.forEach(message => chatMessages.append(renderMessage(message)));
   chatMessages.scrollTop = chatMessages.scrollHeight;
@@ -78,14 +97,11 @@ async function loadMessages(player) {
 }
 
 async function loadChatList() {
-  const [{ data: people, error: peopleError }, { data: chats, error: chatsError }, { data: summary, error: summaryError }] = await Promise.all([
-    supabaseClient.rpc("search_sg_game_players", { p_query: "" }),
-    supabaseClient.rpc("get_sg_game_chats"),
-    supabaseClient.rpc("get_sg_game_people_summary")
+  const [people, chats, summary] = await Promise.all([
+    callChatRpc("search_sg_game_players", { p_query: "" }),
+    callChatRpc("get_sg_game_chats"),
+    callChatRpc("get_sg_game_people_summary")
   ]);
-  if (peopleError) throw peopleError;
-  if (chatsError) throw chatsError;
-  if (summaryError) throw summaryError;
   if (!Array.isArray(people) || !Array.isArray(chats) || !summary) throw new Error("invalid_people_response");
   allPeople = people;
   currentChats = chats;
@@ -269,9 +285,12 @@ async function openConversation(player) {
     accept.textContent = "Принять заявку";
     accept.addEventListener("click", async () => {
       accept.disabled = true;
-      const { error } = await supabaseClient.rpc("respond_sg_game_friend", { p_player_id: player.player_id, p_accept: true });
-      if (!error) await loadChatList();
-      else chatMessageStatus.textContent = "Не удалось принять заявку.";
+      try {
+        await callChatRpc("respond_sg_game_friend", { p_player_id: player.player_id, p_accept: true });
+        await loadChatList();
+      } catch (error) {
+        chatMessageStatus.textContent = messageError(error);
+      }
     });
     const decline = document.createElement("button");
     decline.type = "button";
@@ -279,15 +298,17 @@ async function openConversation(player) {
     decline.textContent = "Отклонить";
     decline.addEventListener("click", async () => {
       decline.disabled = true;
-      const { error } = await supabaseClient.rpc("respond_sg_game_friend", { p_player_id: player.player_id, p_accept: false });
-      if (!error) await loadChatList();
-      else chatMessageStatus.textContent = "Не удалось отклонить заявку.";
+      try {
+        await callChatRpc("respond_sg_game_friend", { p_player_id: player.player_id, p_accept: false });
+        await loadChatList();
+      } catch (error) {
+        chatMessageStatus.textContent = messageError(error);
+      }
     });
     actions.append(accept, decline);
     document.querySelector(".chat-header").append(actions);
   }
-  const { error: readError } = await supabaseClient.rpc("mark_sg_game_messages_read", { p_player_id: player.player_id });
-  if (readError) throw readError;
+  await callChatRpc("mark_sg_game_messages_read", { p_player_id: player.player_id });
   await loadChatList();
   const canWrite = player.player_id !== "SYSTEM" && (player.privacy_mode !== "private" || player.friendship_status === "accepted");
   chatCompose.hidden = !canWrite;
@@ -308,10 +329,9 @@ async function openConversation(player) {
 }
 
 async function findPlayer(playerId) {
-  const { data, error } = await supabaseClient.rpc("search_sg_game_players", {
+  const data = await callChatRpc("search_sg_game_players", {
     p_query: playerId
   });
-  if (error) throw error;
   if (!Array.isArray(data) || !data[0]) throw new Error("player_not_found");
   return data[0];
 }
@@ -324,11 +344,10 @@ chatCompose.addEventListener("submit", async event => {
   chatSend.disabled = true;
   chatMessageStatus.textContent = "Отправляю...";
   try {
-    const { error } = await supabaseClient.rpc("send_sg_game_message", {
+    await callChatRpc("send_sg_game_message", {
       p_player_id: activePlayer.player_id,
       p_body: body
     });
-    if (error) throw error;
     chatMessageInput.value = "";
     await loadMessages(activePlayer);
     await loadChatList();
