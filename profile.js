@@ -45,12 +45,13 @@ const deleteAccountSubmit = document.querySelector("#delete-account-submit");
 const deleteAccountCancel = document.querySelector("#delete-account-cancel");
 const deleteAccountClose = document.querySelector("#delete-account-close");
 const deleteAccountMessage = document.querySelector("#delete-account-message");
-const supabaseClient = window.supabase && window.SG_SUPABASE_CONFIG
+const supabaseClient = window.SG_SUPABASE_CLIENT || (window.supabase && window.SG_SUPABASE_CONFIG
   ? window.supabase.createClient(
     window.SG_SUPABASE_CONFIG.url,
     window.SG_SUPABASE_CONFIG.publishableKey
   )
-  : null;
+  : null);
+if (supabaseClient) window.SG_SUPABASE_CLIENT = supabaseClient;
 
 const rarityNames = { common: "Обычная", rare: "Редкая", legendary: "Легендарная" };
 const profileCards = GAMES.flatMap(game => (game.collectibleCards ?? []).map(card => ({
@@ -430,99 +431,6 @@ profileConsoleForm.addEventListener("submit", async event => {
   }
 });
 
-function makeActionButton(label, action, callback) {
-  const button = document.createElement("button");
-  button.className = "account-button";
-  button.type = "button";
-  button.textContent = label;
-  button.addEventListener("click", callback);
-  action.append(button);
-  return button;
-}
-
-function renderFriendControls(container, player, status, signedIn) {
-  const actions = document.createElement("div");
-  actions.className = "player-actions";
-  container.append(actions);
-  if (!signedIn) {
-    const signIn = document.createElement("a");
-    signIn.className = "account-button";
-    signIn.href = "profile.html";
-    signIn.textContent = "Войди, чтобы добавить в друзья";
-    actions.append(signIn);
-    return;
-  }
-
-  if (player.privacy_mode === "public" && status !== "accepted") {
-    const chat = document.createElement("a");
-    chat.className = "account-button account-button-secondary";
-    chat.href = `chats.html?with=${encodeURIComponent(player.player_id)}`;
-    chat.textContent = "Написать";
-    actions.append(chat);
-  }
-
-  if (status === "accepted") {
-    const chat = document.createElement("a");
-    chat.className = "account-button";
-    chat.href = `chats.html?with=${encodeURIComponent(player.player_id)}`;
-    chat.textContent = "Написать";
-    actions.append(chat);
-    makeActionButton("Убрать из друзей", actions, () => updateFriendship(player, "remove", actions));
-    return;
-  }
-
-  if (status === "received") {
-    makeActionButton("Принять заявку", actions, () => updateFriendship(player, "accept", actions));
-    makeActionButton("Отклонить", actions, () => updateFriendship(player, "decline", actions));
-    return;
-  }
-
-  if (status === "sent") {
-    const pending = document.createElement("span");
-    pending.className = "player-friend-status";
-    pending.textContent = "Заявка отправлена";
-    actions.append(pending);
-    return;
-  }
-
-  makeActionButton("Добавить в друзья", actions, () => updateFriendship(player, "request", actions));
-}
-
-async function updateFriendship(player, action, container) {
-  const method = {
-    request: ["request_sg_game_friend", { p_player_id: player.player_id }],
-    accept: ["respond_sg_game_friend", { p_player_id: player.player_id, p_accept: true }],
-    decline: ["respond_sg_game_friend", { p_player_id: player.player_id, p_accept: false }],
-    remove: ["remove_sg_game_friend", { p_player_id: player.player_id }]
-  }[action];
-  if (!method) return;
-
-  const actionButtons = container.querySelectorAll("button");
-  actionButtons.forEach(button => { button.disabled = true; });
-  try {
-    const { error } = await supabaseClient.rpc(method[0], method[1]);
-    if (error) throw error;
-    const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
-    if (sessionError) throw sessionError;
-    const { data, error: searchError } = await supabaseClient.rpc("search_sg_game_players", {
-      p_query: player.player_id
-    });
-    if (searchError) throw searchError;
-    if (!data?.[0]) throw new Error("Игрок не найден после изменения дружбы.");
-    const updatedPlayer = data[0];
-    const parent = container.parentElement;
-    container.remove();
-    renderFriendControls(parent, updatedPlayer, updatedPlayer.friendship_status, Boolean(sessionData.session));
-  } catch (error) {
-    console.error("Не удалось обновить список друзей.", error);
-    actionButtons.forEach(button => { button.disabled = false; });
-    const feedback = document.createElement("p");
-    feedback.className = "player-action-error";
-    feedback.textContent = "Не удалось обновить список друзей. Попробуй ещё раз.";
-    container.append(feedback);
-  }
-}
-
 function renderProfileSocial(data) {
   profileSocialActions.hidden = true;
   profileSocialActions.replaceChildren();
@@ -533,31 +441,16 @@ function renderProfileSocial(data) {
   title.textContent = "Связаться с игроком";
   const description = document.createElement("p");
   description.textContent = data.privacy_mode === "private"
-    ? "Профиль принимает сообщения только от друзей."
+    ? "Профиль принимает сообщения только от существующих друзей. Новые заявки отключены."
     : "Этому игроку можно написать напрямую.";
   heading.append(title, description);
   profileSocialActions.append(heading);
-  supabaseClient.auth.getSession().then(async ({ data: sessionData, error }) => {
-    if (error) throw error;
-    if (!sessionData.session) {
-      renderFriendControls(profileSocialActions, data, "none", false);
-      return;
-    }
-
-    const { data: results, error: searchError } = await supabaseClient.rpc("search_sg_game_players", {
-      p_query: data.player_id
-    });
-    if (searchError) throw searchError;
-    if (!results?.[0]) throw new Error("Игрок не найден при загрузке статуса дружбы.");
-    const player = results[0];
-    renderFriendControls(profileSocialActions, player, player.friendship_status || "none", true);
-  }).catch(error => {
-    console.error("Не удалось загрузить действия профиля.", error);
-    const status = document.createElement("p");
-    status.className = "player-action-error";
-    status.textContent = "Не удалось загрузить действия профиля.";
-    profileSocialActions.append(status);
-  });
+  if (data.privacy_mode !== "public") return;
+  const chat = document.createElement("a");
+  chat.className = "account-button account-button-secondary";
+  chat.href = `chats.html?with=${encodeURIComponent(data.player_id)}`;
+  chat.textContent = "Написать";
+  profileSocialActions.append(chat);
 }
 
 

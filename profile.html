@@ -30,7 +30,6 @@
       <a href="collection.html">Коллекция</a>
       <a href="leaderboard.html">Топ</a>
       <a class="active" href="profile.html">Профиль</a>
-      <a class="people-nav-link" href="chats.html">Люди <span class="people-nav-badge" id="people-nav-badge" hidden>0</span></a>
     </nav>
     <a class="header-account" href="profile.html" aria-label="Открыть профиль">
       <svg class="header-account-placeholder" viewBox="0 0 24 24" aria-hidden="true">
@@ -110,13 +109,13 @@
         <div>
           <p class="eyebrow">Настройки аккаунта</p>
           <h2>Кто может писать</h2>
-          <p>В режиме «Только друзья» личные сообщения могут отправлять лишь игроки из списка друзей.</p>
+          <p>В режиме «Только существующие друзья» личные сообщения могут отправлять только игроки из списка друзей. Новые заявки отключены.</p>
         </div>
         <label class="account-field" for="profile-privacy-mode">
           <span>Приватность сообщений</span>
           <select id="profile-privacy-mode">
             <option value="public">Все игроки</option>
-            <option value="private">Только друзья</option>
+            <option value="private">Только существующие друзья</option>
           </select>
         </label>
         <p class="profile-privacy-status" id="profile-privacy-status" aria-live="polite"></p>
@@ -232,9 +231,9 @@
   <script src="app.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
-  <script src="header-account.js"></script>
+  <script src="header-account.js?v=4"></script>
   <script src="account-rules.js"></script>
   <script src="account-auth.js"></script>
-  <script src="profile.js"></script>
+  <script src="profile.js?v=4"></script>
 </body>
 </html>

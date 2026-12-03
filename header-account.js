@@ -104,29 +104,6 @@ if (headerAccount && window.supabase && window.SG_SUPABASE_CONFIG) {
     console.error("Не удалось проверить аккаунт для иконки в шапке.", error);
   });
 
-  async function updatePeopleBadge(session) {
-    const badges = document.querySelectorAll("#people-nav-badge");
-    if (!badges.length) return;
-    if (!session) {
-      badges.forEach(badge => { badge.hidden = true; badge.textContent = "0"; });
-      return;
-    }
-    const { data, error } = await supabaseClient.rpc("get_sg_game_people_summary");
-    if (error || !data) return;
-    const count = (Number(data.incoming_friend_requests) || 0)
-      + (Number(data.unread_messages) || 0)
-      + (Number(data.unread_system_messages) || 0);
-    badges.forEach(badge => {
-      badge.hidden = count <= 0;
-      badge.textContent = String(count);
-    });
-  }
-
-  supabaseClient.auth.getSession().then(({ data }) => updatePeopleBadge(data.session));
-  supabaseClient.auth.onAuthStateChange((_event, session) => updatePeopleBadge(session));
-  window.setInterval(() => {
-    supabaseClient.auth.getSession().then(({ data }) => updatePeopleBadge(data.session)).catch(() => {});
-  }, 30000);
   document.addEventListener("sg-game-avatar-updated", () => {
     updateHeaderAccount(activeSession);
   });
