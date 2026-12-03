@@ -11,12 +11,13 @@ const chatMessageInput = document.querySelector("#chat-message-input");
 const chatSend = document.querySelector("#chat-send");
 const peopleSearchForm = document.querySelector("#people-search-form");
 const peopleSearchInput = document.querySelector("#people-search-input");
-const supabaseClient = window.supabase && window.SG_SUPABASE_CONFIG
+const supabaseClient = window.SG_SUPABASE_CLIENT || (window.supabase && window.SG_SUPABASE_CONFIG
   ? window.supabase.createClient(
     window.SG_SUPABASE_CONFIG.url,
     window.SG_SUPABASE_CONFIG.publishableKey
   )
-  : null;
+  : null);
+if (supabaseClient) window.SG_SUPABASE_CLIENT = supabaseClient;
 
 let activePlayer = null;
 let session = null;
@@ -37,6 +38,12 @@ function messageError(error) {
   }
   if (error.code === "42P01") {
     return "Таблицы чатов не найдены в базе данных. Проверь применение последних миграций Supabase.";
+  }
+  if (error.code === "42501") {
+    return "У аккаунта нет доступа к функции чатов. Выйди и войди снова; если не поможет, проверь разрешения Supabase.";
+  }
+  if (["PGRST301", "PGRST302", "PGRST303"].includes(error.code)) {
+    return "Сессия входа недействительна или истекла. Выйди из аккаунта и войди снова.";
   }
   return "Не удалось выполнить действие. Проверь подключение и настройки аккаунта.";
 }

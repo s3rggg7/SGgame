@@ -1,10 +1,11 @@
 const headerAccount = document.querySelector(".header-account");
 
 if (headerAccount && window.supabase && window.SG_SUPABASE_CONFIG) {
-  const supabaseClient = window.supabase.createClient(
+  const supabaseClient = window.SG_SUPABASE_CLIENT || window.supabase.createClient(
     window.SG_SUPABASE_CONFIG.url,
     window.SG_SUPABASE_CONFIG.publishableKey
   );
+  window.SG_SUPABASE_CLIENT = supabaseClient;
   const placeholder = headerAccount.querySelector(".header-account-placeholder");
   const letter = headerAccount.querySelector(".header-account-letter");
   const image = headerAccount.querySelector(".header-account-image");
