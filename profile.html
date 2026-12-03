@@ -93,9 +93,9 @@
 
       <section class="profile-console" id="profile-console" hidden>
         <p class="eyebrow">Инструменты создателя</p>
-        <h2>Консоль</h2>
-        <p>/money ID число · /ban ID · /unban ID · /say ID сообщение. Вместо ID можно указать everyone. Бан блокирует вход, не удаляя данные.</p>
-        <form id="profile-console-form">
+        <h2>Управление аккаунтами</h2>
+        <p>Доступ создателя ID 7777. Команды: /money ID|everyone число · /ban ID|everyone · /unban ID|everyone. Бан блокирует вход, не удаляя данные.</p>
+        <form class="profile-console-command-form" id="profile-console-form">
           <label class="account-field" for="profile-console-input">
             <span>Команда</span>
             <input id="profile-console-input" type="text" maxlength="3200" autocomplete="off" spellcheck="false" required>
@@ -103,25 +103,29 @@
           <button class="account-button" type="submit">Выполнить</button>
         </form>
         <p class="profile-console-status" id="profile-console-status" aria-live="polite"></p>
+        <h3>Профиль игрока</h3>
+        <p>Укажи ID, чтобы изменить ник и/или аватар другого игрока. ID 7777 здесь менять нельзя.</p>
+        <form class="profile-admin-profile-form" id="profile-admin-profile-form">
+          <label class="account-field" for="profile-admin-player-id">
+            <span>ID игрока</span>
+            <input id="profile-admin-player-id" type="text" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" required>
+          </label>
+          <label class="account-field" for="profile-admin-nickname">
+            <span>Новый ник (оставь пустым, чтобы не менять)</span>
+            <input id="profile-admin-nickname" type="text" minlength="3" maxlength="16" autocomplete="off">
+          </label>
+          <label class="account-field" for="profile-admin-avatar">
+            <span>Новый аватар (PNG, JPG или WebP, до 2 МБ)</span>
+            <input id="profile-admin-avatar" type="file" accept="image/png,image/jpeg,image/webp">
+          </label>
+          <label class="profile-admin-avatar-remove" for="profile-admin-remove-avatar">
+            <input id="profile-admin-remove-avatar" type="checkbox">
+            <span>Удалить текущий аватар</span>
+          </label>
+          <button class="account-button" type="submit">Сохранить профиль</button>
+        </form>
+        <p class="profile-admin-profile-status" id="profile-admin-profile-status" aria-live="polite"></p>
       </section>
-
-      <section class="profile-privacy" id="profile-privacy">
-        <div>
-          <p class="eyebrow">Настройки аккаунта</p>
-          <h2>Кто может писать</h2>
-          <p>В режиме «Только существующие друзья» личные сообщения могут отправлять только игроки из списка друзей. Новые заявки отключены.</p>
-        </div>
-        <label class="account-field" for="profile-privacy-mode">
-          <span>Приватность сообщений</span>
-          <select id="profile-privacy-mode">
-            <option value="public">Все игроки</option>
-            <option value="private">Только существующие друзья</option>
-          </select>
-        </label>
-        <p class="profile-privacy-status" id="profile-privacy-status" aria-live="polite"></p>
-      </section>
-
-      <section class="profile-social-actions" id="profile-social-actions" hidden></section>
 
       <form class="profile-claim" id="profile-nickname-form">
         <label class="account-field" for="profile-nickname-input">
@@ -234,6 +238,6 @@
   <script src="header-account.js?v=4"></script>
   <script src="account-rules.js"></script>
   <script src="account-auth.js"></script>
-  <script src="profile.js?v=4"></script>
+  <script src="profile.js?v=5"></script>
 </body>
 </html>

@@ -24,10 +24,6 @@ const profileDeleteAccount = document.querySelector("#profile-delete-account");
 const profileNicknameForm = document.querySelector("#profile-nickname-form");
 const profileNicknameInput = document.querySelector("#profile-nickname-input");
 const profileNicknameMessage = document.querySelector("#profile-nickname-message");
-const profilePrivacy = document.querySelector("#profile-privacy");
-const profilePrivacyMode = document.querySelector("#profile-privacy-mode");
-const profilePrivacyStatus = document.querySelector("#profile-privacy-status");
-const profileSocialActions = document.querySelector("#profile-social-actions");
 const profileBioView = document.querySelector("#profile-bio-view");
 const profileBioForm = document.querySelector("#profile-bio-form");
 const profileBioInput = document.querySelector("#profile-bio-input");
@@ -36,6 +32,12 @@ const profileConsole = document.querySelector("#profile-console");
 const profileConsoleForm = document.querySelector("#profile-console-form");
 const profileConsoleInput = document.querySelector("#profile-console-input");
 const profileConsoleStatus = document.querySelector("#profile-console-status");
+const profileAdminProfileForm = document.querySelector("#profile-admin-profile-form");
+const profileAdminPlayerId = document.querySelector("#profile-admin-player-id");
+const profileAdminNickname = document.querySelector("#profile-admin-nickname");
+const profileAdminAvatar = document.querySelector("#profile-admin-avatar");
+const profileAdminRemoveAvatar = document.querySelector("#profile-admin-remove-avatar");
+const profileAdminProfileStatus = document.querySelector("#profile-admin-profile-status");
 const accountDialog = document.querySelector("#account-dialog");
 const deleteAccountDialog = document.querySelector("#delete-account-dialog");
 const deleteAccountForm = document.querySelector("#delete-account-form");
@@ -89,7 +91,6 @@ function setPublicProfileMode(enabled) {
   if (cards) cards.hidden = !enabled;
   if (profilePasswordStatus) profilePasswordStatus.hidden = enabled;
   if (profileBioForm) profileBioForm.hidden = enabled;
-  if (profilePrivacy) profilePrivacy.hidden = enabled;
   if (profileCoinsStat) profileCoinsStat.hidden = enabled;
 
   if (enabled) {
@@ -171,7 +172,6 @@ async function loadPublicProfile(nickname) {
       }
     }
     profileCoinsStat.hidden = true;
-    renderProfileSocial(data);
     renderOwnedCards(
       data.cards &&
       typeof data.cards === "object" &&
@@ -271,25 +271,31 @@ async function loadProfile(nextSession) {
   try {
     const { data, error } = await supabaseClient
       .from("sg_game_profiles")
-      .select("nickname,player_id,privacy_mode,coins,cards,avatar_path,creator_verified,avatar_moderation_status,bio")
+      .select("nickname,player_id,coins,cards,avatar_path,creator_verified,avatar_moderation_status,bio")
       .eq("id", nextSession.user.id)
       .single();
     if (error) throw error;
     if (requestId !== profileLoadSequence || session?.user.id !== nextSession.user.id) return;
+
+    const managedAvatarMatch = typeof data.avatar_path === "string"
+      ? data.avatar_path.match(/^managed\/([0-9]{4})\/[A-Za-z0-9_-]+$/)
+      : null;
+    const avatarPathIsValid = data.avatar_path === null
+      || data.avatar_path === `${nextSession.user.id}/avatar`
+      || managedAvatarMatch?.[1] === data.player_id;
 
     if (
       typeof data.nickname !== "string" ||
       !data.nickname ||
       typeof data.player_id !== "string" ||
       !/^\d{4}$/.test(data.player_id) ||
-      !["private", "public"].includes(data.privacy_mode) ||
       !Number.isSafeInteger(data.coins) ||
       data.coins < 0 ||
       !data.cards ||
       typeof data.cards !== "object" ||
       Array.isArray(data.cards) ||
       !Object.values(data.cards).every(count => Number.isSafeInteger(count) && count >= 0) ||
-      (data.avatar_path !== null && data.avatar_path !== `${nextSession.user.id}/avatar`)
+      !avatarPathIsValid
     ) {
       throw new Error("Профиль содержит некорректные данные. Проверь миграции базы аккаунтов.");
     }
@@ -299,7 +305,6 @@ async function loadProfile(nextSession) {
     profileBioView.textContent = profileBioInput.value;
     profileBioView.hidden = true;
     profilePlayerId.textContent = data.player_id;
-    profilePrivacyMode.value = data.privacy_mode;
     profileCoinsStat.hidden = false;
     if (data.creator_verified === true) {
       const creatorBadge = document.createElement("span");
@@ -330,7 +335,7 @@ async function loadProfile(nextSession) {
     }
     profileAvatarChoose.textContent = currentAvatarPath ? "Изменить аватар" : "Добавить аватар";
     profileAvatarRemove.hidden = !currentAvatarPath;
-    if (currentAvatarPath) {
+    if (currentAvatarPath && !currentAvatarPath.startsWith("managed/")) {
       profileAvatarStatus.textContent = "";
       try {
         const publicUrl = supabaseClient.storage
@@ -431,45 +436,132 @@ profileConsoleForm.addEventListener("submit", async event => {
   }
 });
 
-function renderProfileSocial(data) {
-  profileSocialActions.hidden = true;
-  profileSocialActions.replaceChildren();
-  if (data.is_self) return;
-  profileSocialActions.hidden = false;
-  const heading = document.createElement("div");
-  const title = document.createElement("h2");
-  title.textContent = "Связаться с игроком";
-  const description = document.createElement("p");
-  description.textContent = data.privacy_mode === "private"
-    ? "Профиль принимает сообщения только от существующих друзей. Новые заявки отключены."
-    : "Этому игроку можно написать напрямую.";
-  heading.append(title, description);
-  profileSocialActions.append(heading);
-  if (data.privacy_mode !== "public") return;
-  const chat = document.createElement("a");
-  chat.className = "account-button account-button-secondary";
-  chat.href = `chats.html?with=${encodeURIComponent(data.player_id)}`;
-  chat.textContent = "Написать";
-  profileSocialActions.append(chat);
-}
+profileAdminProfileForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (profileConsole.hidden || isPublicProfile) return;
 
+  const playerId = profileAdminPlayerId.value.trim();
+  const nicknameInput = profileAdminNickname.value.trim();
+  const nickname = nicknameInput
+    ? window.SGAccountRules.normalizeNickname(nicknameInput)
+    : null;
+  const file = profileAdminAvatar.files?.[0] || null;
+  const clearAvatar = profileAdminRemoveAvatar.checked;
 
-profilePrivacyMode.addEventListener("change", async () => {
-  const previousMode = profilePrivacyMode.value === "private" ? "public" : "private";
-  profilePrivacyMode.disabled = true;
-  profilePrivacyStatus.textContent = "Сохраняю настройку...";
+  if (!/^\d{4}$/.test(playerId) || playerId === "7777") {
+    profileAdminProfileStatus.textContent = playerId === "7777"
+      ? "Нельзя менять аккаунт создателя здесь."
+      : "Укажи четырёхзначный ID игрока.";
+    return;
+  }
+  if (!nickname && !file && !clearAvatar) {
+    profileAdminProfileStatus.textContent = "Укажи новый ник, выбери аватар или отметь удаление аватара.";
+    return;
+  }
+  if (clearAvatar && file) {
+    profileAdminProfileStatus.textContent = "Выбери: загрузить аватар или удалить текущий.";
+    return;
+  }
+  if (nickname) {
+    const validationMessage = window.SGAccountRules.validateNickname(nickname);
+    if (validationMessage) {
+      profileAdminProfileStatus.textContent = validationMessage;
+      return;
+    }
+  }
+  if (file && !avatarMimeTypes.has(file.type)) {
+    profileAdminProfileStatus.textContent = "Выбери изображение PNG, JPG или WebP.";
+    return;
+  }
+  if (file && file.size > maxAvatarSize) {
+    profileAdminProfileStatus.textContent = "Размер аватара не должен превышать 2 МБ.";
+    return;
+  }
+
+  const submitButton = profileAdminProfileForm.querySelector('button[type="submit"]');
+  let uploadedAvatarPath = null;
+  let profileUpdated = false;
+  submitButton.disabled = true;
+  profileAdminProfileStatus.textContent = "Сохраняю профиль игрока...";
+
   try {
-    const { error } = await supabaseClient.rpc("set_sg_game_privacy_mode", {
-      p_privacy_mode: profilePrivacyMode.value
+    if (file) {
+      const avatarToken = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+      const avatarPath = `managed/${playerId}/${avatarToken}`;
+      const optimizedAvatar = await prepareAvatar(file);
+      const { error: uploadError } = await supabaseClient.storage
+        .from(avatarBucket)
+        .upload(avatarPath, optimizedAvatar, {
+          cacheControl: "3600",
+          contentType: optimizedAvatar.type,
+          upsert: false
+        });
+      if (uploadError) throw uploadError;
+      uploadedAvatarPath = avatarPath;
+    }
+
+    const { data, error } = await supabaseClient.rpc("admin_update_sg_game_profile", {
+      p_player_id: playerId,
+      p_nickname: nickname,
+      p_avatar_path: uploadedAvatarPath,
+      p_clear_avatar: clearAvatar
     });
     if (error) throw error;
-    profilePrivacyStatus.textContent = "Настройка сохранена.";
+    profileUpdated = true;
+
+    let cleanupWarning = false;
+    const previousAvatarPath = data?.previous_avatar_path;
+    if (previousAvatarPath?.startsWith(`managed/${playerId}/`) && previousAvatarPath !== uploadedAvatarPath) {
+      try {
+        const { error: cleanupError } = await supabaseClient.storage
+          .from(avatarBucket)
+          .remove([previousAvatarPath]);
+        if (cleanupError) throw cleanupError;
+      } catch (cleanupError) {
+        console.error("Профиль обновлён, но старый аватар не удалось удалить.", cleanupError);
+        cleanupWarning = true;
+      }
+    }
+
+    profileAdminProfileStatus.textContent = cleanupWarning
+      ? `Профиль ID ${playerId} обновлён, но старый файл аватара не удалён.`
+      : `Профиль ID ${playerId} обновлён.`;
+    profileAdminNickname.value = "";
+    profileAdminRemoveAvatar.checked = false;
   } catch (error) {
-    console.error("Не удалось изменить приватность профиля.", error);
-    profilePrivacyMode.value = previousMode;
-    profilePrivacyStatus.textContent = "Не удалось сохранить настройку. Проверь подключение и миграции.";
+    console.error("Не удалось изменить профиль игрока.", error);
+    const messages = {
+      admin_required: "Нет доступа к управлению аккаунтами.",
+      invalid_player_id: "Укажи четырёхзначный ID игрока.",
+      player_not_found: "Игрок с таким ID не найден.",
+      cannot_manage_self: "Нельзя менять аккаунт создателя здесь.",
+      nickname_invalid: "Ник не прошёл проверку.",
+      nickname_taken: "Этот ник уже занят.",
+      invalid_avatar_path: "Не удалось сохранить путь аватара.",
+      avatar_not_found: "Загруженное изображение не найдено."
+    };
+    const errorMessage = messages[error.message]
+      || (error.code === "PGRST202"
+        ? "Функция управления не найдена. Проверь применение последней миграции Supabase."
+        : "Не удалось изменить профиль. Проверь подключение и миграции.");
+    let cleanupWarning = false;
+    if (uploadedAvatarPath && !profileUpdated) {
+      try {
+        const { error: cleanupError } = await supabaseClient.storage
+          .from(avatarBucket)
+          .remove([uploadedAvatarPath]);
+        if (cleanupError) throw cleanupError;
+      } catch (cleanupError) {
+        console.error("Не удалось очистить временный аватар.", cleanupError);
+        cleanupWarning = true;
+      }
+    }
+    profileAdminProfileStatus.textContent = cleanupWarning
+      ? `${errorMessage} Временный файл аватара не удалось удалить.`
+      : errorMessage;
   } finally {
-    profilePrivacyMode.disabled = false;
+    profileAdminAvatar.value = "";
+    submitButton.disabled = false;
   }
 });
 
@@ -710,6 +802,10 @@ profileAvatarRemove.addEventListener("click", async () => {
     currentAvatarPath = null;
     await loadProfile(session);
     window.dispatchEvent(new Event("sg-game-avatar-updated"));
+    if (avatarPath.startsWith("managed/")) {
+      profileAvatarStatus.textContent = "Аватар удалён из профиля.";
+      return;
+    }
     const { error: removeError } = await supabaseClient.storage
       .from(avatarBucket)
       .remove([avatarPath]);
