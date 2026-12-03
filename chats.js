@@ -27,39 +27,50 @@ let unreadByPlayer = new Map();
 let systemUnreadCount = 0;
 
 function messageError(error) {
-  if (error.message === "recipient_private") {
+  const errorMessage = typeof error?.message === "string" ? error.message : "";
+  if (errorMessage === "recipient_private") {
     return "Этот игрок принимает сообщения только от друзей. Сначала добавь его в друзья.";
   }
-  if (error.message === "authentication_required") {
+  if (errorMessage === "authentication_required") {
     return "Войди в аккаунт, чтобы пользоваться чатами.";
   }
-  if (error.code === "PGRST202" || error.code === "42883") {
+  if (error?.code === "PGRST202" || error?.code === "42883") {
     return "Функции чатов не найдены в базе данных. Проверь применение последних миграций Supabase.";
   }
-  if (error.code === "42P01") {
+  if (error?.code === "42P01") {
     return "Таблицы чатов не найдены в базе данных. Проверь применение последних миграций Supabase.";
   }
-  if (error.code === "42501") {
+  if (error?.code === "42501") {
     return "У аккаунта нет доступа к функции чатов. Выйди и войди снова; если не поможет, проверь разрешения Supabase.";
   }
-  if (["PGRST301", "PGRST302", "PGRST303"].includes(error.code)) {
+  if (["PGRST301", "PGRST302", "PGRST303"].includes(error?.code)) {
     return "Сессия входа недействительна или истекла. Выйди из аккаунта и войди снова.";
+  }
+  if (/failed to fetch|networkerror|load failed/i.test(errorMessage)) {
+    return "Не удалось связаться с Supabase. Проверь подключение и доступность сервиса.";
+  }
+  if (error?.code) {
+    return `Сервис чатов вернул ошибку (${error.code}). Подробности записаны в консоль браузера.`;
   }
   return "Не удалось выполнить действие. Проверь подключение и настройки аккаунта.";
 }
 
 async function callChatRpc(functionName, parameters = {}) {
-  const { data, error } = await supabaseClient.rpc(functionName, parameters);
-  if (error) {
+  try {
+    const { data, error } = await supabaseClient.rpc(functionName, parameters);
+    if (error) throw error;
+    return data;
+  } catch (error) {
     console.error(`Supabase RPC ${functionName} failed.`, {
-      code: error.code,
-      message: error.message,
-      details: error.details,
-      hint: error.hint
+      code: error?.code,
+      status: error?.status,
+      name: error?.name,
+      message: error?.message,
+      details: error?.details,
+      hint: error?.hint
     });
     throw error;
   }
-  return data;
 }
 
 function showSignInRequired() {
